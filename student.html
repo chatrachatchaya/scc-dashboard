@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เช็กสถานะการเรียน · ปวส.เคมีอุตสาหกรรม</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+:root{--navy:#1f3c74;--blue:#2d5ea8;--sky:#eaf1fb;--bg:#eef2f7;--txt:#1c2434;--mut:#6b7686;--line:#e6eaf0;
+--ok:#4fa36a;--warn:#e0a63a;--watch:#e8873b;--crit:#d9534f}
+*{box-sizing:border-box}body{margin:0;font-family:Prompt,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 50px}
+.top{background:linear-gradient(135deg,#1f3c74,#3d73bd);color:#fff;border-radius:24px;padding:26px 26px 22px;position:relative;overflow:hidden}
+.top:after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
+.top h1{margin:0;font-size:22px}.top .sub{opacity:.85;font-size:14px;margin-top:4px}
+.out{position:absolute;right:18px;top:18px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:6px 12px;font:13px Prompt;cursor:pointer;z-index:1}
+.status{margin-top:18px;border-radius:18px;padding:18px 20px;display:flex;gap:16px;align-items:center;background:#fff;color:var(--txt);position:relative;z-index:1}
+.status .ic{font-size:44px}.status h2{margin:0;font-size:22px}.status p{margin:4px 0 0;line-height:1.6}
+.s-ปกติ{border-left:8px solid var(--ok)}.s-เตือน{border-left:8px solid var(--warn)}.s-เฝ้าระวัง{border-left:8px solid var(--watch)}.s-วิกฤต{border-left:8px solid var(--crit)}
+.s-จบการศึกษา{border-left:8px solid var(--blue)}.s-x{border-left:8px solid #9aa3af}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px}
+.k{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 2px 10px rgba(25,45,80,.05)}
+.k b{font-size:13px;font-weight:500;color:var(--mut)}.k span{display:block;font-size:30px;font-weight:700;margin-top:2px}.k small{color:var(--mut);font-size:12px}
+.card{background:#fff;border-radius:20px;padding:20px 22px;margin-top:16px;box-shadow:0 2px 10px rgba(25,45,80,.05)}
+.card h3{margin:0 0 4px;font-size:18px}.card .d{color:var(--mut);font-size:13px;margin-bottom:12px}
+.bar{height:16px;background:#e9edf3;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3d73bd,#4fa36a);border-radius:10px}
+.meter{position:relative;height:14px;border-radius:10px;margin:28px 0 30px;display:flex;overflow:visible}
+.meter div{height:100%}.meter .pin{position:absolute;top:-24px;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap}
+.meter .pin:after{content:"▼";display:block;text-align:center;font-size:10px}
+.meter .lb{position:absolute;top:18px;transform:translateX(-50%);font-size:11px;color:var(--mut)}
+details{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+summary{padding:12px 16px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;background:#f8fafc}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 12px;text-align:left;border-top:1px solid var(--line)}th{background:#fafbfd;font-weight:600}
+.g{display:inline-block;min-width:34px;text-align:center;padding:2px 8px;border-radius:8px;font-weight:700}
+.gA{background:#e5f4ea;color:#2f7a48}.gB{background:#eaf1fb;color:#2d5ea8}.gC{background:#fdf2dc;color:#97690e}.gD{background:#fde8d7;color:#b45a14}.gF{background:#fbe3e2;color:#b23431}.gS{background:#eef0f3;color:#5b6573}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.chk div{padding:8px 12px;border-radius:10px;font-size:14px;background:#f6f8fb}.chk .y{background:#edf7f0}
+.tip{background:#fff8e9;border:1px solid #f1dfb5;border-radius:14px;padding:14px 16px;line-height:1.7}
+.mut{color:var(--mut);font-size:13px}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1f3c74,#3d73bd);padding:16px}
+#login .box{background:#fff;border-radius:22px;padding:32px 28px;width:380px;max-width:100%;text-align:center}
+#login input{width:100%;margin-top:12px;padding:13px;border:1px solid var(--line);border-radius:12px;font:16px Prompt;text-align:center;letter-spacing:1px}
+#login button{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:600 16px Prompt;cursor:pointer}
+#err{color:var(--crit);margin-top:10px;min-height:20px;font-size:14px}
+.hide{display:none}
+@media print{.out,#login{display:none}}
+</style>
+</head>
+<body>
+<div id="login"><div class="box">
+  <div style="font-size:42px">🎓</div>
+  <h2 style="margin:6px 0;color:var(--navy)">เช็กสถานะการเรียน</h2>
+  <div class="mut">ปวส.เคมีอุตสาหกรรม · มทร.อีสาน</div>
+  <input id="sid" placeholder="รหัสนักศึกษา เช่น 68161110001-9" inputmode="numeric" autocomplete="username">
+  <input id="pin" type="password" placeholder="PIN 6 หลัก" inputmode="numeric" maxlength="6" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
+  <button onclick="login()">ตรวจสอบ</button><div id="err"></div>
+  <div class="mut" style="margin-top:10px">ไม่ทราบ PIN? ติดต่ออาจารย์ที่ปรึกษา<br>ข้อมูลนี้เป็นข้อมูลส่วนบุคคล ห้ามให้ผู้อื่นใช้แทน</div>
+</div></div>
+
+<div id="app" class="wrap hide">
+  <div class="top">
+    <button class="out" onclick="sessionStorage.clear();location.reload()">ออกจากระบบ</button>
+    <h1 id="nm"></h1><div class="sub" id="meta"></div>
+    <div class="status" id="st"></div>
+  </div>
+
+  <div class="kg" id="kg"></div>
+
+  <div class="card"><h3>📏 GPAX ของฉันอยู่ตรงไหน</h3><div class="d" id="mDesc"></div><div class="meter" id="meter"></div></div>
+
+  <div class="card"><h3>🎯 ความก้าวหน้าสู่การจบหลักสูตร</h3><div class="d" id="pDesc"></div><div class="bar"><i id="pBar"></i></div>
+    <div class="mut" style="margin-top:8px" id="pNote"></div></div>
+
+  <div class="card"><h3>💡 คำแนะนำสำหรับฉัน</h3><div class="tip" id="tip"></div></div>
+
+  <div class="card"><h3>📈 GPA รายเทอม และ GPAX สะสม</h3><div class="d">ดูว่าผลการเรียนดีขึ้นหรือลดลง</div><canvas id="ch" height="120"></canvas></div>
+
+  <div class="card"><h3>📚 ผลการเรียนรายเทอม</h3><div class="d">กดที่เทอมเพื่อดูรายวิชา</div><div id="terms"></div></div>
+
+  <div class="card"><h3>✅ รายวิชาบังคับตามหลักสูตร</h3><div class="d" id="rDesc"></div><div class="chk" id="req"></div></div>
+
+  <p class="mut" style="text-align:center;margin-top:24px" id="upd"></p>
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzP4sUxwpifYrTTPXzsv5t4hND8UzKBVc8A_284Rtjvf8HhdF_P8j0s3ylLIMZzMT6CeQ/exec';
+const $=id=>document.getElementById(id);
+const PTS={'A':4,'B+':3.5,'B':3,'C+':2.5,'C':2,'D+':1.5,'D':1,'F':0};
+
+async function login(){
+  const id=$('sid').value.trim(), pin=$('pin').value.trim(); $('err').textContent='กำลังตรวจสอบ...';
+  try{
+    const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'student',id,pin})}).then(x=>x.json());
+    if(!r.ok){$('err').textContent=r.msg;sessionStorage.clear();return}
+    sessionStorage.setItem('scc_sid',id); sessionStorage.setItem('scc_pin',pin);
+    $('login').remove(); $('app').classList.remove('hide'); render(r.data);
+  }catch(e){$('err').textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'}
+}
+if(sessionStorage.getItem('scc_sid')){$('sid').value=sessionStorage.getItem('scc_sid');$('pin').value=sessionStorage.getItem('scc_pin');login()}
+
+const gcls=g=>'g g'+(g[0]==='A'?'A':g[0]==='B'?'B':g[0]==='C'?'C':g[0]==='D'?'D':g==='F'?'F':'S');
+const termKey=g=>`${g.year}/${g.sem}`, tnum=t=>{const[a,b]=t.split('/');return +a*10+ +b};
+
+function render(D){
+  const P=D.profile, lv=P.level||'-';
+  $('nm').textContent=P.name||P.id;
+  $('meta').textContent=`รหัส ${P.id} · รุ่น ${P.cohort} · สถานภาพ: ${P.status} · ข้อมูลถึงเทอม ${P.term||'-'}`;
+
+  const ST={'ปกติ':['🟢','ผลการเรียนอยู่ในเกณฑ์ปกติ','รักษาระดับนี้ไว้ และวางแผนลงทะเบียนให้ครบตามแผนการเรียน'],
+    'เตือน':['🟡','ระดับเตือน — ควรระวัง','GPAX ใกล้เกณฑ์ขั้นต่ำ ควรตั้งใจเรียนเทอมหน้าเพื่อดึง GPAX ขึ้น'],
+    'เฝ้าระวัง':['🟠','ระดับเฝ้าระวัง — ต้องปรับปรุง','ควรพบอาจารย์ที่ปรึกษาเพื่อวางแผนการเรียนเทอมถัดไป'],
+    'วิกฤต':['🔴','ระดับวิกฤต — เสี่ยงพ้นสภาพ','กรุณาติดต่ออาจารย์ที่ปรึกษาโดยเร็วที่สุด เพื่อวางแผนแก้ไขผลการเรียน'],
+    'จบการศึกษา':['🎓','สำเร็จการศึกษาแล้ว','ขอแสดงความยินดีกับความสำเร็จ!'],
+    'พ้นสภาพ/ลาออก':['⚪','พ้นสภาพ / ลาออก','หากมีข้อสงสัยเรื่องสถานภาพ กรุณาติดต่องานทะเบียนหรืออาจารย์ที่ปรึกษา']};
+  const s=ST[lv]||['⚪','ยังไม่มีผลการเรียน','ระบบจะแสดงผลเมื่อมีเกรดเทอมแรก'];
+  $('st').className='status s-'+(ST[lv]?lv:'x');
+  $('st').innerHTML=`<div class="ic">${s[0]}</div><div><h2>${s[1]}</h2><p>${s[2]}</p></div>`;
+
+  const pctDone=Math.min(100,P.credits/D.totalCredits*100);
+  $('kg').innerHTML=[['GPAX',P.gpax.toFixed(2),P.official?'ใบรายงาน: '+P.official:'ค่าเฉลี่ยสะสม'],['GPA เทอมล่าสุด',P.lastGpa.toFixed(2),P.term||''],
+    ['หน่วยกิตที่ได้',P.credits,'จาก '+D.totalCredits+' หน่วยกิต'],['วิชาที่ได้ F',P.f,P.f?'ต้องลงเรียนใหม่':'ไม่มี 👍'],['วิชาที่ถอน (W)',P.w,'']]
+    .map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('');
+
+  // meter
+  const band=[...D.bands].filter(b=>b.from!=='').sort((a,b)=>b.from-a.from).find(b=>P.credits>=+b.from)||D.bands[0];
+  const cr=+band.crit,wa=+band.watch,wn=+band.warn,max=4,x=v=>v/max*100;
+  $('mDesc').textContent=`เกณฑ์ที่ใช้กับคุณ (หน่วยกิตสะสม ${P.credits} ≥ ${band.from}): ต่ำกว่า ${cr.toFixed(2)} = วิกฤต`+(wa>cr?` · ต่ำกว่า ${wa.toFixed(2)} = เฝ้าระวัง`:'')+` · ต่ำกว่า ${wn.toFixed(2)} = เตือน`;
+  $('meter').innerHTML=`<div style="width:${x(cr)}%;background:#f2b8b6;border-radius:10px 0 0 10px"></div><div style="width:${x(wa)-x(cr)}%;background:#f7cda8"></div>
+    <div style="width:${x(wn)-x(wa)}%;background:#f6e0a6"></div><div style="flex:1;background:#bfe3cb;border-radius:0 10px 10px 0"></div>
+    <span class="pin" style="left:${x(Math.min(P.gpax,4))}%">GPAX ${P.gpax.toFixed(2)}</span>
+    ${[0,cr,wn,4].map(v=>`<span class="lb" style="left:${x(v)}%">${v.toFixed(2)}</span>`).join('')}`;
+
+  // progress
+  $('pDesc').textContent=`ได้แล้ว ${P.credits} จาก ${D.totalCredits} หน่วยกิต (${pctDone.toFixed(0)}%) · เหลืออีก ${Math.max(0,D.totalCredits-P.credits)} หน่วยกิต`;
+  $('pBar').style.width=pctDone+'%';
+  $('pNote').textContent='* วิชาปรับพื้นฐาน (02-205-015-xxx) ไม่นับหน่วยกิตและไม่คิด GPAX ตามเล่มหลักสูตร';
+
+  // tips
+  const tips=[], need=t=>{const nc=18,v=(t*(P.gpaCr+nc)-P.pts)/nc;return v};
+  if(['วิกฤต','เฝ้าระวัง','เตือน'].includes(lv)&&P.gpaCr>0){
+    const n2=need(wn);
+    tips.push(n2<=4?`หากเทอมหน้าลงเรียน 18 หน่วยกิต ต้องได้ GPA อย่างน้อย <b>${Math.max(0,n2).toFixed(2)}</b> เพื่อให้ GPAX ถึง ${wn.toFixed(2)}`
+      :`GPAX ต้องใช้เวลามากกว่า 1 เทอมในการปรับขึ้นถึง ${wn.toFixed(2)} ควรวางแผนร่วมกับอาจารย์ที่ปรึกษา`);}
+  if(P.f)tips.push(`มีวิชาที่ได้ F จำนวน <b>${P.f}</b> วิชา ควรลงทะเบียนเรียนซ้ำ (ดูรายวิชาด้านล่าง ตัวสีแดง)`);
+  const left=D.required.filter(r=>!r.done);
+  if(left.length&&lv!=='จบการศึกษา')tips.push(`ยังเหลือรายวิชาบังคับที่ยังไม่ผ่าน <b>${left.length}</b> วิชา ตรวจสอบรายการด้านล่างก่อนลงทะเบียน`);
+  if(!tips.length)tips.push(lv==='จบการศึกษา'?'ขอให้ประสบความสำเร็จในเส้นทางต่อไป 🎉':'ผลการเรียนดี รักษามาตรฐานนี้ต่อไป และเข้าเรียนสม่ำเสมอ 💪');
+  tips.push('ติดต่ออาจารย์ที่ปรึกษาได้ทุกเมื่อหากมีปัญหาการเรียน การเงิน หรือเรื่องส่วนตัว');
+  $('tip').innerHTML='<ul style="margin:0;padding-left:20px">'+tips.map(t=>`<li>${t}</li>`).join('')+'</ul>';
+
+  // per term
+  const byT={}; D.grades.forEach(g=>(byT[termKey(g)]=byT[termKey(g)]||[]).push(g));
+  const T=Object.keys(byT).sort((a,b)=>tnum(a)-tnum(b));
+  let cc=0,cp=0; const gpa=[],gpax=[];
+  T.forEach(t=>{const G=byT[t],c=G.reduce((s,g)=>s+g.gpaCr,0),p=G.reduce((s,g)=>s+g.pts,0);cc+=c;cp+=p;
+    gpa.push(c?+(p/c).toFixed(2):null);gpax.push(cc?+(cp/cc).toFixed(2):null)});
+  new Chart($('ch'),{data:{labels:T,datasets:[
+    {type:'bar',label:'GPA เทอม',data:gpa,backgroundColor:'#9fbbe3',borderRadius:6},
+    {type:'line',label:'GPAX สะสม',data:gpax,borderColor:'#1f3c74',backgroundColor:'#1f3c74',borderWidth:3,tension:.3},
+    {type:'line',label:'เกณฑ์เตือน',data:T.map(()=>wn),borderColor:'#e0a63a',borderDash:[6,4],pointRadius:0,borderWidth:2}]},
+    options:{plugins:{legend:{position:'bottom',labels:{font:{family:'Prompt'}}}},scales:{y:{min:0,max:4}}}});
+  $('terms').innerHTML=[...T].reverse().map((t,i)=>{const G=byT[t],k=T.length-1-i;
+    return `<details ${i===0?'open':''}><summary><span>ภาคเรียน ${t}</span><span>GPA ${gpa[k]??'-'} · GPAX ${gpax[k]??'-'}</span></summary>
+      <table><tr><th>รหัสวิชา</th><th>ชื่อวิชา</th><th>นก.</th><th>เกรด</th></tr>${G.map(g=>`<tr><td>${g.code}</td><td>${g.name}${g.type==='ปรับพื้นฐาน'?' <span class="mut">(ปรับพื้นฐาน)</span>':''}</td><td>${g.credit}</td><td><span class="${gcls(g.grade)}">${g.grade}</span></td></tr>`).join('')}</table></details>`}).join('')
+    ||'<div class="mut">ยังไม่มีผลการเรียน</div>';
+
+  // required
+  const done=D.required.filter(r=>r.done).length;
+  $('rDesc').textContent=`ผ่านแล้ว ${done} จาก ${D.required.length} วิชา (ไม่รวมวิชาเลือก)`;
+  $('req').innerHTML=D.required.map(r=>`<div class="${r.done?'y':''}">${r.done?'✅':'⬜'} ${r.name} <span class="mut">(${r.credit} นก.${r.plan?' · แผน '+r.plan:''})</span></div>`).join('');
+  $('upd').textContent='ข้อมูล ณ '+new Date(D.updated).toLocaleString('th-TH')+' · หากข้อมูลไม่ถูกต้อง แจ้งอาจารย์ที่ปรึกษา';
+}
+</script>
+</body>
+</html>
