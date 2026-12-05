@@ -2,171 +2,322 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SCC Executive Dashboard · เคมีอุตสาหกรรม</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>ระบบติดตามการเรียน · Academic Continuity</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 <style>
-:root{--navy:#1f3866;--navy2:#2c4f8c;--orange:#d9731a;--bg:#f3f5f9;--card:#fff;--txt:#1e2433;--mut:#6b7280;
---ok:#2e9d57;--warn:#e6b800;--watch:#f08c2e;--crit:#d64545}
-*{box-sizing:border-box}body{margin:0;font-family:Sarabun,sans-serif;background:var(--bg);color:var(--txt)}
-header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:22px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-header h1{margin:0;font-size:24px}header small{opacity:.8}
-nav{display:flex;gap:6px;padding:0 32px;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto}
-nav button{border:0;background:none;padding:14px 16px;font:600 15px Sarabun;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-nav button.active{color:var(--navy);border-color:var(--orange)}
-main{padding:24px 32px;max-width:1400px;margin:auto}
-.grid{display:grid;gap:16px}.k5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
-.card{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
-.kpi .lbl{color:var(--mut);font-size:14px}.kpi .val{font-size:34px;font-weight:700;margin-top:4px}
-.kpi.ok{border-top:4px solid var(--ok)}.kpi.warn{border-top:4px solid var(--warn)}.kpi.watch{border-top:4px solid var(--watch)}.kpi.crit{border-top:4px solid var(--crit)}.kpi.nav{border-top:4px solid var(--navy)}
-.insight{background:#fffaf2;border-left:5px solid var(--orange)}
-.insight h3{margin:0 0 10px;color:var(--orange)}.insight li{margin:8px 0;line-height:1.55}
-h2{font-size:18px;margin:26px 0 12px;color:var(--navy)}
-table{width:100%;border-collapse:collapse;font-size:14px}th{background:#eef2f8;color:var(--navy);text-align:left;padding:10px;position:sticky;top:0}
-td{padding:9px 10px;border-bottom:1px solid #eef0f4}tr:hover td{background:#fafbfe}
-.tbl{max-height:520px;overflow:auto}
-.pill{padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
-.p-ปกติ{background:var(--ok)}.p-เตือน{background:var(--warn);color:#3a2f00}.p-เฝ้าระวัง{background:var(--watch)}.p-วิกฤต{background:var(--crit)}
-.p-จบการศึกษา{background:#4b6cb7}.p-พ้นสภาพ\/ลาออก{background:#9ca3af}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-select,input{font:15px Sarabun;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px}
-.hide{display:none}
-#login{position:fixed;inset:0;background:linear-gradient(120deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center;z-index:9}
-#login .box{background:#fff;padding:34px;border-radius:16px;width:340px;text-align:center}
-#login button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:8px;background:var(--orange);color:#fff;font:600 16px Sarabun;cursor:pointer}
-#login input{width:100%;margin-top:14px}#err{color:var(--crit);margin-top:10px;min-height:20px}
-.muted{color:var(--mut);font-size:13px}
-@media print{nav,#login,header button{display:none}.tbl{max-height:none}}
+:root{--navy:#1f3c74;--blue:#2d5ea8;--sky:#eaf1fb;--bg:#eef2f7;--card:#fff;--txt:#1c2434;--mut:#6b7686;--line:#e6eaf0;
+--ok:#4fa36a;--warn:#e0a63a;--watch:#e8873b;--crit:#d9534f;--side:270px}
+*{box-sizing:border-box}html,body{margin:0;font-family:Prompt,sans-serif;background:var(--bg);color:var(--txt)}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;overflow-y:auto;z-index:5}
+.brand h1{margin:0;font-size:22px;color:var(--navy)}.brand div{color:var(--blue);font-weight:500;font-size:14px}.brand small{color:var(--mut)}
+.grp{margin:26px 6px 8px;font-size:13px;font-weight:600;color:#3b4556}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 14px;margin:3px 0;border-radius:10px;color:#3b4556;cursor:pointer;font-size:15px;border-left:4px solid transparent}
+.nav:hover{background:#f4f7fb}.nav.on{background:var(--sky);color:var(--navy);font-weight:600;border-left-color:var(--navy)}
+.nav i{font-style:normal;width:20px;text-align:center}
+.foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.6}
+main{margin-left:var(--side);padding:26px 30px 50px;max-width:1500px}
+.hero{background:linear-gradient(135deg,#1f3c74,#3d73bd);border-radius:24px;padding:30px 32px;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero h2{margin:0;font-size:28px;line-height:1.3}.hero p{margin:6px 0 14px;opacity:.85}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:10px;font-size:13px}
+.hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px;background:rgba(255,255,255,.08);padding:16px;border-radius:18px;position:relative;z-index:1}
+.hk div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+.hk b{display:block;font-size:13px;font-weight:500}.hk span{display:block;font-size:30px;font-weight:700;margin:4px 0}.hk small{opacity:.8;font-size:12px}
+.card{background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:0 2px 12px rgba(25,45,80,.05);margin-top:18px}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.ct h3{margin:0;font-size:19px}.ct p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.tag{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--navy);white-space:nowrap}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.filters label{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mut)}
+.filters select{display:block;width:100%;border:0;font:500 16px Prompt;color:var(--txt);background:none;margin-top:2px;outline:0}
+.ftag{display:inline-block;margin-top:12px;background:var(--sky);color:var(--navy);padding:5px 12px;border-radius:20px;font-size:12px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+.k{background:#fff;border-radius:18px;padding:18px 22px;border-top:5px solid var(--navy);box-shadow:0 2px 12px rgba(25,45,80,.05)}
+.k b{font-size:15px;font-weight:500;color:#3b4556}.k span{display:block;font-size:40px;font-weight:700;margin:4px 0}.k small{color:var(--mut)}
+.k.ok{border-color:var(--ok)}.k.warn{border-color:var(--warn)}.k.watch{border-color:var(--watch)}.k.crit{border-color:var(--crit)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:18px}
+.tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#f6f8fb;text-align:left;padding:12px;font-weight:600;position:sticky;top:0;z-index:1;white-space:nowrap}
+td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{background:#fafcff}
+.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+.L-ปกติ{background:#e5f4ea;color:#2f7a48}.L-เตือน{background:#fdf2dc;color:#97690e}.L-เฝ้าระวัง{background:#fde8d7;color:#b45a14}.L-วิกฤต{background:#fbe3e2;color:#b23431}
+.L-จบ{background:#e3ebf8;color:#2d5ea8}.L-x{background:#eef0f3;color:#5b6573}
+.brief{border-radius:14px;padding:14px 18px;margin:10px 0;border:1px solid}
+.brief h4{margin:0 0 6px;font-size:13px}.brief div{line-height:1.65}
+.b-blue{background:#eef4fc;border-color:#cddcf2}.b-red{background:#fdf0ef;border-color:#f3cfcd}.b-yel{background:#fff8e9;border-color:#f1dfb5}.b-grn{background:#edf7f0;border-color:#c9e7d2}
+.hide{display:none}.mut{color:var(--mut);font-size:13px}
+#login{position:fixed;inset:0;background:linear-gradient(135deg,#1f3c74,#3d73bd);display:flex;align-items:center;justify-content:center;z-index:20}
+#login .box{background:#fff;padding:36px;border-radius:22px;width:360px;max-width:92vw;text-align:center}
+#login input{width:100%;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;font:16px Prompt}
+#login button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 16px Prompt;cursor:pointer}
+#err{color:var(--crit);margin-top:10px;min-height:20px;font-size:14px}
+.menu-btn{display:none}
+@media(max-width:900px){aside{transform:translateX(-100%);transition:.2s}aside.open{transform:none}main{margin-left:0;padding:16px}
+.menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:6;border:0;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-size:18px}
+.hero{padding-top:56px}.g2{grid-template-columns:1fr}}
+@media print{aside,.menu-btn,#login{display:none}main{margin:0}.tw{max-height:none}.page.hide{display:block}}
 </style>
 </head>
 <body>
 <div id="login"><div class="box">
-  <h2 style="margin-top:0">🔐 Executive Dashboard</h2>
-  <div class="muted">หลักสูตรเคมีอุตสาหกรรม · สำหรับผู้บริหาร</div>
+  <div style="font-size:40px">🔐</div><h2 style="margin:6px 0;color:var(--navy)">ระบบติดตามการเรียน</h2>
+  <div class="mut">Academic Continuity · สำหรับผู้บริหาร</div>
   <input id="pw" type="password" placeholder="รหัสผ่านผู้บริหาร" onkeydown="if(event.key==='Enter')login()">
   <button onclick="login()">เข้าสู่ระบบ</button><div id="err"></div>
 </div></div>
 
-<header>
-  <div><h1>📊 SCC Course & Student Warning</h1><small>Executive Dashboard · หลักสูตร ปวส. เคมีอุตสาหกรรม</small></div>
-  <div><small id="upd"></small> &nbsp; <button onclick="window.print()" style="font:14px Sarabun;padding:6px 12px;border-radius:8px;border:0;cursor:pointer">🖨️ พิมพ์รายงาน</button></div>
-</header>
-<nav id="tabs">
-  <button data-t="ov" class="active">ภาพรวม & บทสรุป</button>
-  <button data-t="tr">แนวโน้มรายเทอม</button>
-  <button data-t="co">รายวิชาเสี่ยง</button>
-  <button data-t="bn">วิชาคอขวด</button>
-  <button data-t="st">นักศึกษาที่ต้องติดตาม</button>
-  <button data-t="cs">เคสติดตาม</button>
-</nav>
+<button class="menu-btn" onclick="document.querySelector('aside').classList.toggle('open')">☰</button>
+<aside>
+  <div class="brand"><h1>ระบบติดตามการเรียน</h1><div>Academic Continuity</div><small>ปวส.เคมีอุตสาหกรรม</small></div>
+  <div class="grp">ภาพรวม</div>
+  <div class="nav on" data-p="pOv"><i>▦</i>ภาพรวม (Dashboard)</div>
+  <div class="nav" data-p="pTr"><i>📈</i>แนวโน้มรายเทอม</div>
+  <div class="grp">ติดตามรายวิชา</div>
+  <div class="nav" data-p="pWl"><i>📋</i>แผนติดตามเฝ้าระวัง</div>
+  <div class="nav" data-p="pTop"><i>⚠️</i>รายวิชาเสี่ยงสูงสุด</div>
+  <div class="nav" data-p="pBn"><i>⏳</i>รายวิชาปัญหาคอขวด</div>
+  <div class="grp">ติดตามนักศึกษา</div>
+  <div class="nav" data-p="pSt"><i>👤</i>นักศึกษากลุ่มเสี่ยง</div>
+  <div class="nav" data-p="pCs"><i>🗂️</i>การติดตามรายบุคคล</div>
+  <div class="nav" data-p="pEw"><i>🔔</i>แจ้งเตือนล่วงหน้า</div>
+  <div class="nav" data-p="pGr"><i>🎓</i>ผลลัพธ์การจบ</div>
+  <div class="foot">✅ v1.0 · ข้อมูลจาก Google Sheets<br>หลักสูตร ปวส.เคมีอุตสาหกรรม<br>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน<br>
+    <a href="#" onclick="window.print();return false">🖨️ พิมพ์ / บันทึก PDF</a> · <a href="#" onclick="sessionStorage.clear();location.reload();return false">ออกจากระบบ</a></div>
+</aside>
 
 <main>
-<section id="ov">
-  <div class="card insight"><h3>📌 บทสรุปผู้บริหาร</h3><ul id="ins"></ul></div>
-  <h2>รายวิชา (วิชา × เทอม × รุ่น)</h2><div class="grid k5" id="kC"></div>
-  <h2>นักศึกษา</h2><div class="grid k5" id="kS"></div>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card"><canvas id="cLv"></canvas></div><div class="card"><canvas id="cSt"></canvas></div>
+  <section class="hero">
+    <h2>ระบบติดตามความต่อเนื่องทางการเรียน<br>(Academic Continuity)</h2>
+    <p>ติดตามรายวิชา รายบุคคล และความเสี่ยงการคงอยู่</p>
+    <div class="chips"><span class="chip" id="cTerm"></span><span class="chip" id="cOpen"></span><span class="chip" id="cUpd"></span></div>
+    <div class="hk" id="hk"></div>
+  </section>
+
+  <div class="card">
+    <div class="filters">
+      <label>ปีการศึกษา<select id="fY"></select></label>
+      <label>ภาคเรียน<select id="fS"></select></label>
+      <label>รุ่น/ปีเข้า<select id="fC"></select></label>
+    </div>
+    <span class="ftag" id="fTag"></span>
   </div>
-</section>
-<section id="tr" class="hide">
-  <div class="grid g2"><div class="card"><canvas id="cQ"></canvas></div><div class="card"><canvas id="cP"></canvas></div></div>
-  <h2>ตัวชี้วัดรายเทอม</h2><div class="card tbl"><table id="tT"></table></div>
-</section>
-<section id="co" class="hide">
-  <div class="filters"><select id="fY"></select><select id="fS"></select><select id="fC"></select><select id="fL"></select><input id="fQ" placeholder="ค้นหาวิชา..."></div>
-  <div class="card tbl"><table id="tC"></table></div>
-</section>
-<section id="bn" class="hide"><div class="card"><canvas id="cB" height="110"></canvas></div><h2>รายละเอียด</h2><div class="card tbl"><table id="tB"></table></div></section>
-<section id="st" class="hide"><div class="card tbl"><table id="tS"></table></div></section>
-<section id="cs" class="hide"><div class="card tbl"><table id="tCs"></table></div></section>
-<p class="muted" style="margin-top:30px">ข้อมูลคำนวณจาก Google Sheets (DATA_GRADES / CALC_*) · เกณฑ์ปรับได้ที่แท็บ SETTINGS · ห้ามเผยแพร่ข้อมูลรายบุคคล</p>
+
+  <div id="pOv" class="page">
+    <div class="kg" id="kg"></div>
+    <div class="g2">
+      <div class="card"><div class="ct"><div><h3>ภาพรวมระดับความเสี่ยงของรายวิชา</h3><p>จำนวนรายวิชา (วิชา×เทอม×รุ่น) ในแต่ละระดับ</p></div><span class="tag">Course Risk Overview</span></div><canvas id="chLv" height="220"></canvas></div>
+      <div class="card"><div class="ct"><div><h3>สถานะนักศึกษา</h3><p>ตามรุ่นที่เลือก</p></div><span class="tag">Student Status</span></div><canvas id="chSt" height="220"></canvas></div>
+    </div>
+    <div class="card"><div class="ct"><div><h3>Executive Brief</h3><p>สรุปประเด็นเด่นสำหรับผู้บริหาร · คำนวณใหม่ตามตัวกรอง</p></div><span class="tag">Insight</span></div><div id="brief"></div></div>
+  </div>
+
+  <div id="pTr" class="page hide">
+    <div class="card"><div class="ct"><div><h3>แนวโน้มคุณภาพผลการเรียนรายเทอม</h3><p>อัตราผ่าน, อัตรา F/W และ GPA เฉลี่ยของเทอม (ทุกรุ่น)</p></div><span class="tag">Timeline</span></div><canvas id="chTr" height="110"></canvas></div>
+    <div class="card"><div class="ct"><div><h3>จำนวนรายวิชาตามระดับความเสี่ยง แยกเทอม</h3><p>ดูว่าเทอมไหนมีรายวิชาเฝ้าระวัง/วิกฤตมาก</p></div><span class="tag">Risk by Term</span></div><canvas id="chTl" height="110"></canvas></div>
+    <div class="card"><div class="ct"><div><h3>ตารางตัวชี้วัดรายเทอม</h3></div></div><div class="tw"><table id="tTr"></table></div></div>
+  </div>
+
+  <div id="pWl" class="page hide">
+    <div class="card"><div class="ct"><div><h3>สาเหตุหลักของรายวิชาเฝ้าระวัง</h3><p>เรียงจากสาเหตุที่พบมากไปน้อย</p></div><span class="tag">Root Cause</span></div><canvas id="chCause" height="90"></canvas></div>
+    <div class="card"><div class="ct"><div><h3>บัญชีรายวิชาเฝ้าระวังและแผนติดตาม</h3><p>จาก ACTION_LOG_COURSE ตามตัวกรอง</p></div><span class="tag">Watchlist & Action</span></div><div class="tw"><table id="tWl"></table></div></div>
+  </div>
+
+  <div id="pTop" class="page hide">
+    <div class="card"><div class="ct"><div><h3>Top 10 รายวิชาเสี่ยงสูงสุด</h3><p>รายวิชาที่ควรหยิบขึ้นมาประชุมและวาง action เป็นลำดับแรก</p></div><span class="tag">Top Risk</span></div><canvas id="chTop" height="120"></canvas></div>
+    <div class="card"><div class="ct"><div><h3>รายวิชาทั้งหมดตามตัวกรอง</h3><p>เรียงตาม RiskScore</p></div></div><div class="tw"><table id="tTop"></table></div></div>
+  </div>
+
+  <div id="pBn" class="page hide">
+    <div class="card"><div class="ct"><div><h3>รายวิชาคอขวดที่พบซ้ำจากข้อมูลย้อนหลัง</h3><p>พบปัญหาซ้ำ ≥ 2 ครั้ง · แยกปัญหาเชิงระบบออกจากปัญหาเฉพาะเทอม</p></div><span class="tag">Repeat Bottleneck</span></div><canvas id="chBn" height="110"></canvas></div>
+    <div class="card"><div class="tw"><table id="tBn"></table></div></div>
+  </div>
+
+  <div id="pSt" class="page hide">
+    <div class="kg" id="kSt"></div>
+    <div class="card"><div class="ct"><div><h3>นักศึกษาที่ต้องติดตาม (ระดับเตือนขึ้นไป)</h3><p>เรียง GPAX จากน้อยไปมาก</p></div><span class="tag">At-Risk Students</span></div><div class="tw"><table id="tSt"></table></div></div>
+  </div>
+
+  <div id="pCs" class="page hide">
+    <div class="card"><div class="ct"><div><h3>บันทึกการติดตามนักศึกษารายบุคคล</h3><p>หลักฐานการเข้าถึงนักศึกษา (Intervention Evidence) · เคสที่ยังเปิดแสดงก่อน</p></div><span class="tag">Individual Action Log</span></div><div class="tw"><table id="tCs"></table></div></div>
+  </div>
+
+  <div id="pEw" class="page hide">
+    <div class="card"><div class="ct"><div><h3>บัญชีเฝ้าระวังล่วงหน้าของรุ่นเป้าหมาย</h3><p>วิชาที่รุ่นก่อนหน้ามีปัญหา และรุ่นเป้าหมายกำลังจะเรียน/เพิ่งเรียน</p></div><span class="tag">Preventive View</span></div>
+      <div class="filters" style="margin-bottom:14px"><label>รุ่นเป้าหมาย<select id="fT"></select></label></div>
+      <div class="tw"><table id="tEw"></table></div></div>
+  </div>
+
+  <div id="pGr" class="page hide">
+    <div class="kg" id="kGr"></div>
+    <div class="card"><div class="ct"><div><h3>รายชื่อนักศึกษาพ้นสภาพ / ไม่จบตามเกณฑ์ / เคสธุรการ</h3><p>ใช้ประกอบ SAR</p></div><span class="tag">Completion</span></div><div class="tw"><table id="tGr"></table></div></div>
+  </div>
 </main>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbzP4sUxwpifYrTTPXzsv5t4hND8UzKBVc8A_284Rtjvf8HhdF_P8j0s3ylLIMZzMT6CeQ/exec';
-const LV = ['ปกติ','เตือน','เฝ้าระวัง','วิกฤต'], LC = ['#2e9d57','#e6b800','#f08c2e','#d64545'];
-let D, charts = {};
-Chart.defaults.font.family = 'Sarabun'; Chart.defaults.font.size = 13;
+const LV=['ปกติ','เตือน','เฝ้าระวัง','วิกฤต'], LC=['#4fa36a','#e0a63a','#e8873b','#d9534f'], RISK=['เตือน','เฝ้าระวัง','วิกฤต'];
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family='Prompt'; Chart.defaults.color='#4a5566'; Chart.defaults.plugins.datalabels.display=false;
+let D, CH={};
 
 async function login(){
-  const pw = document.getElementById('pw').value, err = document.getElementById('err');
-  err.textContent = 'กำลังโหลด...';
+  const pw=document.getElementById('pw').value, err=document.getElementById('err'); err.textContent='กำลังโหลดข้อมูล...';
   try{
-    const r = await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'exec',password:pw})}).then(x=>x.json());
-    if(!r.ok){ err.textContent = r.msg; return; }
-    sessionStorage.setItem('scc_pw', pw); D = r.data;
-    document.getElementById('login').remove(); render();
-  }catch(e){ err.textContent = 'เชื่อมต่อไม่ได้: ' + e.message; }
+    const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'exec',password:pw})}).then(x=>x.json());
+    if(!r.ok){err.textContent=r.msg;sessionStorage.removeItem('scc_pw');return}
+    sessionStorage.setItem('scc_pw',pw); D=r.data; document.getElementById('login').remove(); init();
+  }catch(e){err.textContent='เชื่อมต่อไม่ได้: '+e.message}
 }
-if(sessionStorage.getItem('scc_pw')){ document.getElementById('pw').value = sessionStorage.getItem('scc_pw'); login(); }
+if(sessionStorage.getItem('scc_pw')){document.getElementById('pw').value=sessionStorage.getItem('scc_pw');login()}
 
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
-  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>{
+  document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('on',x===n));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hide',p.id!==n.dataset.p));
+  document.querySelector('aside').classList.remove('open'); window.scrollTo({top:0,behavior:'smooth'});
 });
 
-const pill = l => `<span class="pill p-${l}">${l||'-'}</span>`;
-const pct = x => (x*100).toFixed(1)+'%';
-const kpi = (lbl,val,c) => `<div class="card kpi ${c}"><div class="lbl">${lbl}</div><div class="val">${val}</div></div>`;
-const cnt = (arr,l) => arr.filter(r=>r.level===l).length;
-function mk(id,cfg){ charts[id]?.destroy(); charts[id] = new Chart(document.getElementById(id),cfg); }
-function tbl(id,head,rows){ document.getElementById(id).innerHTML =
-  '<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+ (rows.length? rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('') : `<tr><td colspan="${head.length}" class="muted">ไม่มีข้อมูล</td></tr>`); }
+const $=id=>document.getElementById(id);
+const pill=l=>`<span class="pill ${LV.includes(l)?'L-'+l:l==='จบการศึกษา'?'L-จบ':'L-x'}">${l||'-'}</span>`;
+const pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'0%';
+const cohortOf=id=>String(id).slice(0,2);
+const termNum=t=>{const[y,s]=String(t).split('/');return (+y||0)*10+(+s||0)};
+function mk(id,cfg){CH[id]?.destroy();CH[id]=new Chart($(id),cfg)}
+function tbl(id,h,rows){$(id).innerHTML='<tr>'+h.map(x=>`<th>${x}</th>`).join('')+'</tr>'+(rows.length?rows.map(r=>'<tr>'+r.map(c=>`<td>${c??''}</td>`).join('')+'</tr>').join(''):`<tr><td colspan="${h.length}" class="mut">ไม่มีข้อมูลตามตัวกรอง</td></tr>`)}
+const kc=(t,v,s,c='')=>`<div class="k ${c}"><b>${t}</b><span>${v}</span><small>${s}</small></div>`;
+const opts=(id,lbl,vals)=>$(id).innerHTML=`<option value="">${lbl}</option>`+vals.map(v=>`<option>${v}</option>`).join('');
+const slope=v=>{const m=v.length,mx=(m-1)/2,my=v.reduce((p,q)=>p+q,0)/m;let a=0,b=0;v.forEach((y,i)=>{a+=(i-mx)*(y-my);b+=(i-mx)**2});return b?a/b:0};
+
+function init(){
+  const u=k=>[...new Set(D.courses.map(r=>r[k]))].filter(String).sort();
+  const cs=[...new Set(D.students.map(s=>s.cohort))].filter(String).sort();
+  opts('fY','ทั้งหมด',u('year')); opts('fS','ทั้งหมด',u('sem')); opts('fC','ทั้งหมด',cs);
+  opts('fT','เลือกรุ่น',cs); $('fT').value=cs[cs.length-1]||'';
+  ['fY','fS','fC'].forEach(id=>$(id).onchange=render); $('fT').onchange=early;
+  render();
+}
 
 function render(){
-  document.getElementById('upd').textContent = 'อัปเดต ' + new Date(D.updated).toLocaleString('th-TH');
-  document.getElementById('ins').innerHTML = D.insights.map(t=>`<li>${t}</li>`).join('');
-  const C = D.courses, S = D.students;
-  document.getElementById('kC').innerHTML = kpi('ทั้งหมด',C.length,'nav') + LV.map((l,i)=>kpi(l,cnt(C,l),['ok','warn','watch','crit'][i])).join('');
-  const open = D.cases.filter(c=>['เปิด','กำลังติดตาม'].includes(c.caseStatus)).length;
-  document.getElementById('kS').innerHTML = LV.map((l,i)=>kpi(l,cnt(S,l),['ok','warn','watch','crit'][i])).join('')
-    + kpi('จบการศึกษา',cnt(S,'จบการศึกษา'),'nav') + kpi('พ้นสภาพ/ลาออก',cnt(S,'พ้นสภาพ/ลาออก'),'nav') + kpi('เคสที่ยังเปิด',open,'crit');
+  const fY=$('fY').value,fS=$('fS').value,fC=$('fC').value;
+  const C=D.courses.filter(r=>(!fY||r.year==fY)&&(!fS||r.sem==fS)&&(!fC||r.cohort==fC));
+  const S=D.students.filter(s=>!fC||s.cohort==fC);
+  const K=D.cases.filter(c=>(!fC||cohortOf(c.id)==fC)&&(!fY||!c.term||c.term.startsWith(fY))&&(!fS||!c.term||c.term.endsWith('/'+fS)));
+  const A=D.courseActions.filter(a=>(!fY||a.year==fY)&&(!fS||a.sem==fS)&&(!fC||!a.cohort||a.cohort==fC));
+  const Tall=D.terms.filter(t=>t.term);
+  const T=Tall.filter(t=>(!fY||t.term.startsWith(fY))&&(!fS||t.term.endsWith('/'+fS)));
+  $('fTag').textContent='⏷ '+([fY&&'ปี '+fY,fS&&'เทอม '+fS,fC&&'รุ่น '+fC].filter(Boolean).join(' · ')||'กำลังแสดงข้อมูลทั้งหมด');
 
-  const TL = D.termLevels;
-  mk('cLv',{type:'bar',data:{labels:TL.map(r=>r['เทอม']),datasets:LV.map((l,i)=>({label:l,data:TL.map(r=>+r[l]),backgroundColor:LC[i]}))},
-    options:{plugins:{title:{display:true,text:'ระดับความเสี่ยงรายวิชา แยกตามเทอม'}},scales:{x:{stacked:true},y:{stacked:true}}}});
-  const sl = [...LV,'จบการศึกษา','พ้นสภาพ/ลาออก'];
-  mk('cSt',{type:'doughnut',data:{labels:sl,datasets:[{data:sl.map(l=>cnt(S,l)),backgroundColor:[...LC,'#4b6cb7','#9ca3af']}]},
-    options:{plugins:{title:{display:true,text:'สถานะนักศึกษา'},legend:{position:'right'}}}});
+  const n=l=>C.filter(r=>r.level===l).length, risk=n('เฝ้าระวัง')+n('วิกฤต');
+  const sn=l=>S.filter(s=>s.level===l).length;
+  const isOpen=c=>['เปิด','กำลังติดตาม'].includes(c.caseStatus), open=K.filter(isOpen).length;
+  const active=S.filter(s=>!['จบการศึกษา','พ้นสภาพ/ลาออก'].includes(s.level)).length;
+  const latest=D.courses.map(r=>r.year+'/'+r.sem).sort((a,b)=>termNum(b)-termNum(a))[0]||'-';
 
-  const T = D.terms;
-  mk('cQ',{data:{labels:T.map(t=>t.term),datasets:[
-    {type:'bar',label:'% F',data:T.map(t=>t.f*100),backgroundColor:'#d64545',yAxisID:'y'},
-    {type:'bar',label:'% W',data:T.map(t=>t.w*100),backgroundColor:'#f08c2e',yAxisID:'y'},
-    {type:'line',label:'GPA เฉลี่ย',data:T.map(t=>t.gpa),borderColor:'#1f66bf',borderWidth:3,tension:.3,yAxisID:'y2'}]},
-    options:{plugins:{title:{display:true,text:'อัตรา F / W และ GPA เฉลี่ยรายเทอม'}},scales:{y:{title:{display:true,text:'%'}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false}}}}});
-  mk('cP',{type:'line',data:{labels:T.map(t=>t.term),datasets:[{label:'% ผ่าน',data:T.map(t=>t.pass*100),borderColor:'#2e9d57',backgroundColor:'rgba(46,157,87,.12)',fill:true,tension:.3,borderWidth:3}]},
-    options:{plugins:{title:{display:true,text:'อัตราผ่านรายเทอม (%)'}},scales:{y:{min:0,max:100}}}});
-  tbl('tT',['เทอม','ลงทะเบียน','% ผ่าน','% F','% W','% U/I','GPA เฉลี่ย','RiskScore'],
-    T.map(t=>[t.term,t.reg,pct(t.pass),pct(t.f),pct(t.w),pct(t.ui),t.gpa.toFixed(2),t.score.toFixed(1)]));
+  $('cTerm').textContent='📅 ปีการศึกษา/ภาคเรียนล่าสุด: '+latest;
+  $('cOpen').textContent='📌 กำลังติดตาม '+open+' เคส';
+  $('cUpd').textContent='🕒 อัปเดต: '+new Date(D.updated).toLocaleString('th-TH');
+  $('hk').innerHTML=[['รายวิชาเฝ้าระวัง+วิกฤต',risk,'คิดเป็น '+pct(risk,C.length)+' ของรายวิชา'],['รายวิชาวิกฤต',n('วิกฤต'),'ต้องติดตามใกล้ชิด'],
+    ['นักศึกษาวิกฤต/เฝ้าระวัง',sn('วิกฤต')+sn('เฝ้าระวัง'),'ระดับเตือน '+sn('เตือน')+' คน'],['นักศึกษาคงอยู่',active,'จากทั้งหมด '+S.length+' คน'],
+    ['สำเร็จการศึกษา',sn('จบการศึกษา'),'คน'],['พ้นสภาพ/ลาออก',sn('พ้นสภาพ/ลาออก'),'สะสม']]
+    .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join('');
 
-  const opt = (id,lbl,vals) => document.getElementById(id).innerHTML = `<option value="">${lbl}: ทั้งหมด</option>` + vals.map(v=>`<option>${v}</option>`).join('');
-  const uniq = k => [...new Set(C.map(r=>r[k]))].sort();
-  opt('fY','ปีการศึกษา',uniq('year')); opt('fS','ภาคเรียน',uniq('sem')); opt('fC','รุ่น',uniq('cohort')); opt('fL','ระดับ',LV);
-  ['fY','fS','fC','fL','fQ'].forEach(id=>document.getElementById(id).oninput=courseTable); courseTable();
+  /* ภาพรวม */
+  $('kg').innerHTML=kc('รายวิชาทั้งหมด',C.length,'วิชา×เทอม×รุ่น ตามตัวกรอง')+kc('ปกติ',n('ปกติ'),pct(n('ปกติ'),C.length),'ok')
+    +kc('เตือน',n('เตือน'),pct(n('เตือน'),C.length),'warn')+kc('เฝ้าระวัง',n('เฝ้าระวัง'),pct(n('เฝ้าระวัง'),C.length),'watch')
+    +kc('วิกฤต',n('วิกฤต'),pct(n('วิกฤต'),C.length),'crit')+kc('เคสติดตามที่ยังเปิด',open,'จาก '+K.length+' บันทึก','crit');
+  mk('chLv',{type:'bar',data:{labels:LV.map(l=>`${l} · ${n(l)} รายการ (${pct(n(l),C.length)})`),datasets:[{data:LV.map(n),backgroundColor:LC,borderRadius:8,barThickness:38}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end',font:{weight:600}}},scales:{x:{grid:{color:'#eef1f5'}},y:{grid:{display:false}}},layout:{padding:{right:30}}}});
+  const sl=[...LV,'จบการศึกษา','พ้นสภาพ/ลาออก'];
+  mk('chSt',{type:'doughnut',data:{labels:sl,datasets:[{data:sl.map(sn),backgroundColor:[...LC,'#2d5ea8','#aab3c0'],borderWidth:2}]},
+    options:{cutout:'62%',plugins:{legend:{position:'right'},datalabels:{display:c=>c.dataset.data[c.dataIndex]>0,color:'#fff',font:{weight:700}}}}});
 
-  const B = D.bottleneck;
-  mk('cB',{type:'bar',data:{labels:B.map(b=>b.name),datasets:[{label:'จำนวนครั้งที่พบปัญหา',data:B.map(b=>b.times),backgroundColor:'#d9731a'}]},
-    options:{indexAxis:'y',plugins:{title:{display:true,text:'วิชาคอขวด (พบปัญหาซ้ำ ≥ 2 ครั้ง)'},legend:{display:false}}}});
-  tbl('tB',['รหัสวิชา','ชื่อวิชา','ครั้งที่พบปัญหา','รุ่นที่พบ','RiskScore สะสม','ระดับสะสม','ระดับล่าสุด'],
-    B.map(b=>[b.code,b.name,b.times,b.cohorts,b.score.toFixed(2),pill(b.level),pill(b.latest)]));
+  /* Executive Brief */
+  const B=[];
+  B.push(['b-blue','📊 สถานการณ์รวมระดับรายวิชา',`รายวิชาทั้งหมด <b>${C.length}</b> รายการ · เฝ้าระวัง+วิกฤต <b>${risk}</b> (${pct(risk,C.length)}) · เตือน <b>${n('เตือน')}</b> · ปกติ ${n('ปกติ')}`]);
+  if(Tall.length>=2){const a=Tall[Tall.length-1],b=Tall[Tall.length-2],up=a.pass>=b.pass;
+    B.push([up?'b-grn':'b-red','📅 เทอมล่าสุดเทียบเทอมก่อน',`${a.term}: อัตราผ่าน <b>${(a.pass*100).toFixed(1)}%</b> (${up?'▲ เพิ่มขึ้น':'▼ ลดลง'} ${Math.abs((a.pass-b.pass)*100).toFixed(1)} จุด จาก ${b.term}) · อัตรา F ${(a.f*100).toFixed(1)}% · GPA เฉลี่ย ${a.gpa.toFixed(2)} (เทอมก่อน ${b.gpa.toFixed(2)})`])}
+  if(Tall.length>=3){const sf=slope(Tall.map(t=>t.f)),sg=slope(Tall.map(t=>t.gpa)),worst=[...Tall].sort((p,q)=>q.score-p.score)[0];
+    B.push([sf<0?'b-grn':'b-yel','📈 แนวโน้มระยะยาว ('+Tall.length+' เทอม)',`อัตรา F ${sf<-0.005?'<b>ลดลงต่อเนื่อง</b>':sf>0.005?'<b>เพิ่มขึ้น</b>':'ค่อนข้างคงที่'} เฉลี่ย ${(sf*100).toFixed(1)} จุด/เทอม · GPA เฉลี่ย ${sg>0.02?'<b>ดีขึ้น</b>':sg<-0.02?'<b>ลดลง</b>':'คงที่'} (${sg>=0?'+':''}${sg.toFixed(2)}/เทอม) · เทอมที่หนักที่สุดคือ ${worst.term}`])}
+  const top=[...C].filter(r=>['เฝ้าระวัง','วิกฤต'].includes(r.level)).sort((a,b)=>b.score-a.score).slice(0,3);
+  if(top.length)B.push(['b-red','🚨 รายวิชาที่ต้องเร่งแก้',top.map(r=>`<b>${r.name}</b> (รุ่น ${r.cohort}, ${r.year}/${r.sem}, ${r.level})`).join(' · ')]);
+  const bnF=D.bottleneck.filter(b=>!fC||String(b.cohorts).includes(fC));
+  if(bnF.length)B.push(['b-yel','🧱 ปัญหาเชิงระบบ (วิชาคอขวด)',bnF.slice(0,3).map(b=>`<b>${b.name}</b> พบซ้ำ ${b.times} ครั้ง (รุ่น ${b.cohorts})`).join(' · ')]);
+  const causes=Object.entries(A.reduce((m,a)=>(a.cause&&(m[a.cause]=(m[a.cause]||0)+1),m),{})).sort((a,b)=>b[1]-a[1]);
+  if(causes.length)B.push(['b-blue','🔍 สาเหตุหลักที่บันทึกไว้',causes.slice(0,3).map(c=>`${c[0]} (${c[1]})`).join(' · ')]);
+  B.push([sn('วิกฤต')?'b-red':'b-grn','👥 นักศึกษา',`วิกฤต <b>${sn('วิกฤต')}</b> · เฝ้าระวัง ${sn('เฝ้าระวัง')} · เตือน ${sn('เตือน')} · คงอยู่ ${active}/${S.length} คน · เคสติดตามที่ยังเปิด ${open} เคส`]);
+  const rec=[]; if(n('วิกฤต'))rec.push('จัดสอนเสริม/ทบทวนวิธีสอนในวิชาระดับวิกฤต'); if(sn('วิกฤต'))rec.push('นัดพบนักศึกษาวิกฤตรายบุคคลและแจ้งผู้ปกครอง');
+  if(open)rec.push(`ติดตามปิดเคสค้าง ${open} เคส`); if(bnF.length)rec.push('วางแผนป้องกันวิชาคอขวดก่อนเปิดเทอมถัดไป'); if(!rec.length)rec.push('สถานการณ์ปกติ ติดตามต่อเนื่องทุกเทอม');
+  B.push(['b-grn','💡 ข้อเสนอแนะ','<ul style="margin:4px 0 0 18px;padding:0">'+rec.map(x=>`<li>${x}</li>`).join('')+'</ul>']);
+  $('brief').innerHTML=B.map(b=>`<div class="brief ${b[0]}"><h4>${b[1]}</h4><div>${b[2]}</div></div>`).join('');
 
-  const SR = S.filter(s=>['เตือน','เฝ้าระวัง','วิกฤต'].includes(s.level)).sort((a,b)=>a.gpax-b.gpax);
-  tbl('tS',['รหัส','ชื่อ-สกุล','รุ่น','เทอมล่าสุด','GPAX','หน่วยกิตสะสม','F','W','ระดับ'],
-    SR.map(s=>[s.id,s.name,s.cohort,s.term,s.gpax.toFixed(2),s.credits,s.f,s.w,pill(s.level)]));
+  /* แนวโน้ม */
+  mk('chTr',{data:{labels:T.map(t=>t.term),datasets:[
+    {type:'line',label:'% ผ่าน',data:T.map(t=>+(t.pass*100).toFixed(1)),borderColor:'#4fa36a',backgroundColor:'#4fa36a',tension:.35,borderWidth:3,yAxisID:'y',datalabels:{display:true,align:'top',formatter:v=>v+'%'}},
+    {type:'bar',label:'% F',data:T.map(t=>+(t.f*100).toFixed(1)),backgroundColor:'#d9534f',borderRadius:6,yAxisID:'y'},
+    {type:'bar',label:'% W',data:T.map(t=>+(t.w*100).toFixed(1)),backgroundColor:'#e8873b',borderRadius:6,yAxisID:'y'},
+    {type:'line',label:'GPA เฉลี่ย',data:T.map(t=>t.gpa),borderColor:'#2d5ea8',backgroundColor:'#2d5ea8',borderDash:[6,4],tension:.35,borderWidth:3,yAxisID:'y2'}]},
+    options:{plugins:{legend:{position:'bottom'}},scales:{y:{min:0,max:100,title:{display:true,text:'%'}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false},title:{display:true,text:'GPA'}}}}});
+  const TL=D.termLevels.filter(r=>r['เทอม']&&T.some(t=>t.term===r['เทอม']));
+  mk('chTl',{type:'bar',data:{labels:TL.map(r=>r['เทอม']),datasets:LV.map((l,i)=>({label:l,data:TL.map(r=>+r[l]||0),backgroundColor:LC[i],borderRadius:4}))},
+    options:{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,ticks:{stepSize:2}}}}});
+  tbl('tTr',['เทอม','ลงทะเบียน','% ผ่าน','% F','% W','% U/I','GPA เฉลี่ย','RiskScore'],
+    T.map(t=>[t.term,t.reg,(t.pass*100).toFixed(1)+'%',(t.f*100).toFixed(1)+'%',(t.w*100).toFixed(1)+'%',(t.ui*100).toFixed(1)+'%',t.gpa.toFixed(2),t.score.toFixed(1)]));
 
-  const CS = [...D.cases].sort((a,b)=>(['เปิด','กำลังติดตาม'].includes(b.caseStatus))-(['เปิด','กำลังติดตาม'].includes(a.caseStatus)));
-  tbl('tCs',['รหัส','ชื่อ-สกุล','เทอม','ประเภท','สาเหตุ','การดำเนินการ','ผลติดต่อ','สถานะเคส','ระดับปัจจุบัน'],
-    CS.map(c=>[c.id,c.name,c.term,c.type,c.cause,c.action,c.result,
-      `<b style="color:${c.caseStatus==='ปิดแล้ว'?'#6b7280':'#d64545'}">${c.caseStatus}</b>`,pill(c.level)]));
+  /* แผนติดตามเฝ้าระวัง */
+  mk('chCause',{type:'bar',data:{labels:causes.map(c=>c[0]),datasets:[{data:causes.map(c=>c[1]),backgroundColor:'#2d5ea8',borderRadius:8,barThickness:34}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end'}},layout:{padding:{right:30}},scales:{x:{ticks:{stepSize:1}}}}});
+  tbl('tWl',['ปี','เทอม','รหัสวิชา','ชื่อวิชา','ระดับ (ตอนบันทึก)','ระดับรวมปัจจุบัน','สาเหตุ','รายละเอียด','แนวทางติดตาม/ปรับปรุง','ผู้รับผิดชอบ','ผลติดตาม','สถานะ'],
+    [...A].sort((a,b)=>LV.indexOf(b.level)-LV.indexOf(a.level)||termNum(b.year+'/'+b.sem)-termNum(a.year+'/'+a.sem))
+      .map(a=>[a.year,a.sem,a.code,`<b>${a.name}</b>`,pill(a.level),pill(a.nowLevel),a.cause,a.detail,a.plan,a.owner,a.result,a.caseStatus]));
+
+  /* Top risk */
+  const R=[...C].sort((a,b)=>b.score-a.score), R10=R.filter(r=>RISK.includes(r.level)).slice(0,10);
+  mk('chTop',{type:'bar',data:{labels:R10.map(r=>`${r.name} (รุ่น ${r.cohort}, ${r.year}/${r.sem})`),datasets:[{data:R10.map(r=>r.score),backgroundColor:R10.map(r=>LC[LV.indexOf(r.level)]),borderRadius:6}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end',formatter:v=>v.toFixed(1)}},layout:{padding:{right:36}},scales:{x:{title:{display:true,text:'RiskScore'}}}}});
+  tbl('tTop',['เทอม','รุ่น','รหัสวิชา','ชื่อวิชา','ลงทะเบียน','F','W','U/I','% ผ่าน','RiskScore','ระดับ'],
+    R.map(r=>[r.year+'/'+r.sem,r.cohort,r.code,`<b>${r.name}</b>`,r.reg,r.f,r.w,r.ui,pct(r.pass,r.reg),r.score.toFixed(2),pill(r.level)]));
+
+  /* คอขวด */
+  mk('chBn',{type:'bar',data:{labels:bnF.map(b=>b.name),datasets:[{label:'จำนวนครั้งที่พบปัญหา',data:bnF.map(b=>b.times),backgroundColor:'#e8873b',borderRadius:8}]},
+    options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end'}},layout:{padding:{right:30}},scales:{x:{ticks:{stepSize:1}}}}});
+  tbl('tBn',['รหัสวิชา','ชื่อวิชา','ครั้งที่พบปัญหา','รุ่นที่พบปัญหา','RiskScore สะสม','ระดับสะสม','ระดับล่าสุด'],
+    bnF.map(b=>[b.code,`<b>${b.name}</b>`,b.times,b.cohorts,b.score.toFixed(2),pill(b.level),pill(b.latest)]));
+
+  /* นักศึกษา */
+  $('kSt').innerHTML=kc('วิกฤต',sn('วิกฤต'),'ต้องพบรายบุคคล','crit')+kc('เฝ้าระวัง',sn('เฝ้าระวัง'),'ติดตามใกล้ชิด','watch')
+    +kc('เตือน',sn('เตือน'),'แจ้งเตือนล่วงหน้า','warn')+kc('ปกติ',sn('ปกติ'),'กำลังศึกษา','ok');
+  tbl('tSt',['รหัส','ชื่อ-สกุล','รุ่น','เทอมล่าสุด','GPAX','หน่วยกิตสะสม','ความก้าวหน้า','F','W','ระดับ'],
+    S.filter(s=>RISK.includes(s.level)).sort((a,b)=>a.gpax-b.gpax).map(s=>[s.id,`<b>${s.name}</b>`,s.cohort,s.term,`<b>${s.gpax.toFixed(2)}</b>`,s.credits,s.progress,s.f,s.w,pill(s.level)]));
+  tbl('tCs',['ปี/เทอม','รหัส','ชื่อ-สกุล','ประเภท','สาเหตุ','รายละเอียด','การดำเนินการ','ผลติดต่อ','สถานะเคส','ระดับปัจจุบัน'],
+    [...K].sort((a,b)=>isOpen(b)-isOpen(a)||termNum(b.term)-termNum(a.term)).map(c=>[c.term||'-',c.id,`<b>${c.name}</b>`,c.type,c.cause,c.detail,c.action,c.result,
+      `<span class="pill ${isOpen(c)?'L-วิกฤต':'L-ปกติ'}">${c.caseStatus}</span>`,pill(c.level)]));
+
+  /* ผลลัพธ์การจบ */
+  const grad=sn('จบการศึกษา'),drop=sn('พ้นสภาพ/ลาออก'),adm=K.filter(c=>c.type==='ไม่จบตามเกณฑ์/ธุรการ');
+  $('kGr').innerHTML=kc('นักศึกษาในหลักสูตร',S.length,'ตามตัวกรองรุ่น')+kc('สำเร็จการศึกษา',grad,pct(grad,S.length),'ok')
+    +kc('กำลังศึกษา',active,pct(active,S.length))+kc('พ้นสภาพ/ลาออก',drop,pct(drop,S.length),'crit')
+    +kc('เคสไม่จบตามเกณฑ์/ธุรการ',adm.length,'บันทึกใน ACTION_LOG','watch');
+  const rows=[];
+  S.filter(s=>s.level==='พ้นสภาพ/ลาออก').forEach(s=>rows.push([s.id,`<b>${s.name}</b>`,s.cohort,'<span class="pill L-วิกฤต">พ้นสภาพ/ลาออก</span>',s.term,'','']));
+  adm.forEach(c=>rows.push([c.id,`<b>${c.name}</b>`,cohortOf(c.id),'<span class="pill L-เฝ้าระวัง">ไม่จบตามเกณฑ์/ธุรการ</span>',c.term||'-',c.detail||c.cause,c.caseStatus]));
+  tbl('tGr',['รหัส','ชื่อ-สกุล','รุ่น','สถานะ','เทอมล่าสุด','เหตุผล/สาเหตุ','ผลติดตาม'],rows);
+
+  early();
 }
-function courseTable(){
-  const v = id => document.getElementById(id).value, q = v('fQ').toLowerCase();
-  const R = D.courses.filter(r=>(!v('fY')||r.year==v('fY'))&&(!v('fS')||r.sem==v('fS'))&&(!v('fC')||r.cohort==v('fC'))
-    &&(!v('fL')||r.level===v('fL'))&&(!q||(r.name+r.code).toLowerCase().includes(q))).sort((a,b)=>b.score-a.score);
-  tbl('tC',['เทอม','รุ่น','รหัสวิชา','ชื่อวิชา','ลงทะเบียน','F','W','U/I','% ผ่าน','RiskScore','ระดับ'],
-    R.map(r=>[r.year+'/'+r.sem,r.cohort,r.code,r.name,r.reg,r.f,r.w,r.ui,pct(r.reg?r.pass/r.reg:0),r.score.toFixed(2),pill(r.level)]));
+
+function early(){
+  const T=$('fT').value; if(!T){tbl('tEw',['เลือกรุ่นเป้าหมาย'],[]);return}
+  const g={};
+  D.courses.filter(r=>+r.cohort<+T&&RISK.includes(r.level)).forEach(r=>{
+    const x=g[r.code]||(g[r.code]={code:r.code,name:r.name,cohorts:new Set(),worst:'เตือน',score:0});
+    x.cohorts.add(r.cohort); if(LV.indexOf(r.level)>LV.indexOf(x.worst))x.worst=r.level; x.score=Math.max(x.score,r.score)});
+  const mine=D.courses.filter(r=>r.cohort==T);
+  const rows=Object.values(g).sort((a,b)=>LV.indexOf(b.worst)-LV.indexOf(a.worst)||b.score-a.score).map(x=>{
+    const m=mine.find(r=>r.code===x.code);
+    return [[...x.cohorts].sort().join(', '),T,x.code,`<b>${x.name}</b>`,pill(x.worst),x.score.toFixed(1),
+      m?`เรียนแล้ว ${m.year}/${m.sem} ${pill(m.level)}`:'<span class="pill L-เตือน">ยังไม่เรียน · เตรียมป้องกัน</span>']});
+  tbl('tEw',['รุ่นอ้างอิงที่เคยมีปัญหา','รุ่นเป้าหมาย','รหัสวิชา','ชื่อวิชา','ระดับสูงสุดที่เคยพบ','RiskScore สูงสุด','สถานะของรุ่นเป้าหมาย'],rows);
 }
 </script>
 </body>
