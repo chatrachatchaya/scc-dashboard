@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCC Executive Dashboard · เคมีอุตสาหกรรม</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+:root{--navy:#1f3866;--navy2:#2c4f8c;--orange:#d9731a;--bg:#f3f5f9;--card:#fff;--txt:#1e2433;--mut:#6b7280;
+--ok:#2e9d57;--warn:#e6b800;--watch:#f08c2e;--crit:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Sarabun,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:22px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+header h1{margin:0;font-size:24px}header small{opacity:.8}
+nav{display:flex;gap:6px;padding:0 32px;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto}
+nav button{border:0;background:none;padding:14px 16px;font:600 15px Sarabun;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.active{color:var(--navy);border-color:var(--orange)}
+main{padding:24px 32px;max-width:1400px;margin:auto}
+.grid{display:grid;gap:16px}.k5{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.kpi .lbl{color:var(--mut);font-size:14px}.kpi .val{font-size:34px;font-weight:700;margin-top:4px}
+.kpi.ok{border-top:4px solid var(--ok)}.kpi.warn{border-top:4px solid var(--warn)}.kpi.watch{border-top:4px solid var(--watch)}.kpi.crit{border-top:4px solid var(--crit)}.kpi.nav{border-top:4px solid var(--navy)}
+.insight{background:#fffaf2;border-left:5px solid var(--orange)}
+.insight h3{margin:0 0 10px;color:var(--orange)}.insight li{margin:8px 0;line-height:1.55}
+h2{font-size:18px;margin:26px 0 12px;color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#eef2f8;color:var(--navy);text-align:left;padding:10px;position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid #eef0f4}tr:hover td{background:#fafbfe}
+.tbl{max-height:520px;overflow:auto}
+.pill{padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.p-ปกติ{background:var(--ok)}.p-เตือน{background:var(--warn);color:#3a2f00}.p-เฝ้าระวัง{background:var(--watch)}.p-วิกฤต{background:var(--crit)}
+.p-จบการศึกษา{background:#4b6cb7}.p-พ้นสภาพ\/ลาออก{background:#9ca3af}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+select,input{font:15px Sarabun;padding:8px 12px;border:1px solid #d1d5db;border-radius:8px}
+.hide{display:none}
+#login{position:fixed;inset:0;background:linear-gradient(120deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center;z-index:9}
+#login .box{background:#fff;padding:34px;border-radius:16px;width:340px;text-align:center}
+#login button{width:100%;margin-top:12px;padding:11px;border:0;border-radius:8px;background:var(--orange);color:#fff;font:600 16px Sarabun;cursor:pointer}
+#login input{width:100%;margin-top:14px}#err{color:var(--crit);margin-top:10px;min-height:20px}
+.muted{color:var(--mut);font-size:13px}
+@media print{nav,#login,header button{display:none}.tbl{max-height:none}}
+</style>
+</head>
+<body>
+<div id="login"><div class="box">
+  <h2 style="margin-top:0">🔐 Executive Dashboard</h2>
+  <div class="muted">หลักสูตรเคมีอุตสาหกรรม · สำหรับผู้บริหาร</div>
+  <input id="pw" type="password" placeholder="รหัสผ่านผู้บริหาร" onkeydown="if(event.key==='Enter')login()">
+  <button onclick="login()">เข้าสู่ระบบ</button><div id="err"></div>
+</div></div>
+
+<header>
+  <div><h1>📊 SCC Course & Student Warning</h1><small>Executive Dashboard · หลักสูตร ปวส. เคมีอุตสาหกรรม</small></div>
+  <div><small id="upd"></small> &nbsp; <button onclick="window.print()" style="font:14px Sarabun;padding:6px 12px;border-radius:8px;border:0;cursor:pointer">🖨️ พิมพ์รายงาน</button></div>
+</header>
+<nav id="tabs">
+  <button data-t="ov" class="active">ภาพรวม & บทสรุป</button>
+  <button data-t="tr">แนวโน้มรายเทอม</button>
+  <button data-t="co">รายวิชาเสี่ยง</button>
+  <button data-t="bn">วิชาคอขวด</button>
+  <button data-t="st">นักศึกษาที่ต้องติดตาม</button>
+  <button data-t="cs">เคสติดตาม</button>
+</nav>
+
+<main>
+<section id="ov">
+  <div class="card insight"><h3>📌 บทสรุปผู้บริหาร</h3><ul id="ins"></ul></div>
+  <h2>รายวิชา (วิชา × เทอม × รุ่น)</h2><div class="grid k5" id="kC"></div>
+  <h2>นักศึกษา</h2><div class="grid k5" id="kS"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><canvas id="cLv"></canvas></div><div class="card"><canvas id="cSt"></canvas></div>
+  </div>
+</section>
+<section id="tr" class="hide">
+  <div class="grid g2"><div class="card"><canvas id="cQ"></canvas></div><div class="card"><canvas id="cP"></canvas></div></div>
+  <h2>ตัวชี้วัดรายเทอม</h2><div class="card tbl"><table id="tT"></table></div>
+</section>
+<section id="co" class="hide">
+  <div class="filters"><select id="fY"></select><select id="fS"></select><select id="fC"></select><select id="fL"></select><input id="fQ" placeholder="ค้นหาวิชา..."></div>
+  <div class="card tbl"><table id="tC"></table></div>
+</section>
+<section id="bn" class="hide"><div class="card"><canvas id="cB" height="110"></canvas></div><h2>รายละเอียด</h2><div class="card tbl"><table id="tB"></table></div></section>
+<section id="st" class="hide"><div class="card tbl"><table id="tS"></table></div></section>
+<section id="cs" class="hide"><div class="card tbl"><table id="tCs"></table></div></section>
+<p class="muted" style="margin-top:30px">ข้อมูลคำนวณจาก Google Sheets (DATA_GRADES / CALC_*) · เกณฑ์ปรับได้ที่แท็บ SETTINGS · ห้ามเผยแพร่ข้อมูลรายบุคคล</p>
+</main>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbzP4sUxwpifYrTTPXzsv5t4hND8UzKBVc8A_284Rtjvf8HhdF_P8j0s3ylLIMZzMT6CeQ/exec';
+const LV = ['ปกติ','เตือน','เฝ้าระวัง','วิกฤต'], LC = ['#2e9d57','#e6b800','#f08c2e','#d64545'];
+let D, charts = {};
+Chart.defaults.font.family = 'Sarabun'; Chart.defaults.font.size = 13;
+
+async function login(){
+  const pw = document.getElementById('pw').value, err = document.getElementById('err');
+  err.textContent = 'กำลังโหลด...';
+  try{
+    const r = await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'exec',password:pw})}).then(x=>x.json());
+    if(!r.ok){ err.textContent = r.msg; return; }
+    sessionStorage.setItem('scc_pw', pw); D = r.data;
+    document.getElementById('login').remove(); render();
+  }catch(e){ err.textContent = 'เชื่อมต่อไม่ได้: ' + e.message; }
+}
+if(sessionStorage.getItem('scc_pw')){ document.getElementById('pw').value = sessionStorage.getItem('scc_pw'); login(); }
+
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));
+});
+
+const pill = l => `<span class="pill p-${l}">${l||'-'}</span>`;
+const pct = x => (x*100).toFixed(1)+'%';
+const kpi = (lbl,val,c) => `<div class="card kpi ${c}"><div class="lbl">${lbl}</div><div class="val">${val}</div></div>`;
+const cnt = (arr,l) => arr.filter(r=>r.level===l).length;
+function mk(id,cfg){ charts[id]?.destroy(); charts[id] = new Chart(document.getElementById(id),cfg); }
+function tbl(id,head,rows){ document.getElementById(id).innerHTML =
+  '<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+ (rows.length? rows.map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('') : `<tr><td colspan="${head.length}" class="muted">ไม่มีข้อมูล</td></tr>`); }
+
+function render(){
+  document.getElementById('upd').textContent = 'อัปเดต ' + new Date(D.updated).toLocaleString('th-TH');
+  document.getElementById('ins').innerHTML = D.insights.map(t=>`<li>${t}</li>`).join('');
+  const C = D.courses, S = D.students;
+  document.getElementById('kC').innerHTML = kpi('ทั้งหมด',C.length,'nav') + LV.map((l,i)=>kpi(l,cnt(C,l),['ok','warn','watch','crit'][i])).join('');
+  const open = D.cases.filter(c=>['เปิด','กำลังติดตาม'].includes(c.caseStatus)).length;
+  document.getElementById('kS').innerHTML = LV.map((l,i)=>kpi(l,cnt(S,l),['ok','warn','watch','crit'][i])).join('')
+    + kpi('จบการศึกษา',cnt(S,'จบการศึกษา'),'nav') + kpi('พ้นสภาพ/ลาออก',cnt(S,'พ้นสภาพ/ลาออก'),'nav') + kpi('เคสที่ยังเปิด',open,'crit');
+
+  const TL = D.termLevels;
+  mk('cLv',{type:'bar',data:{labels:TL.map(r=>r['เทอม']),datasets:LV.map((l,i)=>({label:l,data:TL.map(r=>+r[l]),backgroundColor:LC[i]}))},
+    options:{plugins:{title:{display:true,text:'ระดับความเสี่ยงรายวิชา แยกตามเทอม'}},scales:{x:{stacked:true},y:{stacked:true}}}});
+  const sl = [...LV,'จบการศึกษา','พ้นสภาพ/ลาออก'];
+  mk('cSt',{type:'doughnut',data:{labels:sl,datasets:[{data:sl.map(l=>cnt(S,l)),backgroundColor:[...LC,'#4b6cb7','#9ca3af']}]},
+    options:{plugins:{title:{display:true,text:'สถานะนักศึกษา'},legend:{position:'right'}}}});
+
+  const T = D.terms;
+  mk('cQ',{data:{labels:T.map(t=>t.term),datasets:[
+    {type:'bar',label:'% F',data:T.map(t=>t.f*100),backgroundColor:'#d64545',yAxisID:'y'},
+    {type:'bar',label:'% W',data:T.map(t=>t.w*100),backgroundColor:'#f08c2e',yAxisID:'y'},
+    {type:'line',label:'GPA เฉลี่ย',data:T.map(t=>t.gpa),borderColor:'#1f66bf',borderWidth:3,tension:.3,yAxisID:'y2'}]},
+    options:{plugins:{title:{display:true,text:'อัตรา F / W และ GPA เฉลี่ยรายเทอม'}},scales:{y:{title:{display:true,text:'%'}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false}}}}});
+  mk('cP',{type:'line',data:{labels:T.map(t=>t.term),datasets:[{label:'% ผ่าน',data:T.map(t=>t.pass*100),borderColor:'#2e9d57',backgroundColor:'rgba(46,157,87,.12)',fill:true,tension:.3,borderWidth:3}]},
+    options:{plugins:{title:{display:true,text:'อัตราผ่านรายเทอม (%)'}},scales:{y:{min:0,max:100}}}});
+  tbl('tT',['เทอม','ลงทะเบียน','% ผ่าน','% F','% W','% U/I','GPA เฉลี่ย','RiskScore'],
+    T.map(t=>[t.term,t.reg,pct(t.pass),pct(t.f),pct(t.w),pct(t.ui),t.gpa.toFixed(2),t.score.toFixed(1)]));
+
+  const opt = (id,lbl,vals) => document.getElementById(id).innerHTML = `<option value="">${lbl}: ทั้งหมด</option>` + vals.map(v=>`<option>${v}</option>`).join('');
+  const uniq = k => [...new Set(C.map(r=>r[k]))].sort();
+  opt('fY','ปีการศึกษา',uniq('year')); opt('fS','ภาคเรียน',uniq('sem')); opt('fC','รุ่น',uniq('cohort')); opt('fL','ระดับ',LV);
+  ['fY','fS','fC','fL','fQ'].forEach(id=>document.getElementById(id).oninput=courseTable); courseTable();
+
+  const B = D.bottleneck;
+  mk('cB',{type:'bar',data:{labels:B.map(b=>b.name),datasets:[{label:'จำนวนครั้งที่พบปัญหา',data:B.map(b=>b.times),backgroundColor:'#d9731a'}]},
+    options:{indexAxis:'y',plugins:{title:{display:true,text:'วิชาคอขวด (พบปัญหาซ้ำ ≥ 2 ครั้ง)'},legend:{display:false}}}});
+  tbl('tB',['รหัสวิชา','ชื่อวิชา','ครั้งที่พบปัญหา','รุ่นที่พบ','RiskScore สะสม','ระดับสะสม','ระดับล่าสุด'],
+    B.map(b=>[b.code,b.name,b.times,b.cohorts,b.score.toFixed(2),pill(b.level),pill(b.latest)]));
+
+  const SR = S.filter(s=>['เตือน','เฝ้าระวัง','วิกฤต'].includes(s.level)).sort((a,b)=>a.gpax-b.gpax);
+  tbl('tS',['รหัส','ชื่อ-สกุล','รุ่น','เทอมล่าสุด','GPAX','หน่วยกิตสะสม','F','W','ระดับ'],
+    SR.map(s=>[s.id,s.name,s.cohort,s.term,s.gpax.toFixed(2),s.credits,s.f,s.w,pill(s.level)]));
+
+  const CS = [...D.cases].sort((a,b)=>(['เปิด','กำลังติดตาม'].includes(b.caseStatus))-(['เปิด','กำลังติดตาม'].includes(a.caseStatus)));
+  tbl('tCs',['รหัส','ชื่อ-สกุล','เทอม','ประเภท','สาเหตุ','การดำเนินการ','ผลติดต่อ','สถานะเคส','ระดับปัจจุบัน'],
+    CS.map(c=>[c.id,c.name,c.term,c.type,c.cause,c.action,c.result,
+      `<b style="color:${c.caseStatus==='ปิดแล้ว'?'#6b7280':'#d64545'}">${c.caseStatus}</b>`,pill(c.level)]));
+}
+function courseTable(){
+  const v = id => document.getElementById(id).value, q = v('fQ').toLowerCase();
+  const R = D.courses.filter(r=>(!v('fY')||r.year==v('fY'))&&(!v('fS')||r.sem==v('fS'))&&(!v('fC')||r.cohort==v('fC'))
+    &&(!v('fL')||r.level===v('fL'))&&(!q||(r.name+r.code).toLowerCase().includes(q))).sort((a,b)=>b.score-a.score);
+  tbl('tC',['เทอม','รุ่น','รหัสวิชา','ชื่อวิชา','ลงทะเบียน','F','W','U/I','% ผ่าน','RiskScore','ระดับ'],
+    R.map(r=>[r.year+'/'+r.sem,r.cohort,r.code,r.name,r.reg,r.f,r.w,r.ui,pct(r.reg?r.pass/r.reg:0),r.score.toFixed(2),pill(r.level)]));
+}
+</script>
+</body>
+</html>
