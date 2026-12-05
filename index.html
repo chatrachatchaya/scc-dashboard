@@ -57,7 +57,7 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
 @media(max-width:900px){aside{transform:translateX(-100%);transition:.2s}aside.open{transform:none}main{margin-left:0;padding:16px}
 .menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:6;border:0;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-size:18px}
 .hero{padding-top:56px}.g2{grid-template-columns:1fr}}
-@media print{aside,.menu-btn,#login{display:none}main{margin:0}.tw{max-height:none}.page.hide{display:block}}
+@media print{aside,.menu-btn,#login{display:none}main{margin:0}.tw{max-height:none}}
 </style>
 </head>
 <body>
@@ -83,7 +83,7 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
   <div class="nav" data-p="pCs"><i>🗂️</i>การติดตามรายบุคคล</div>
   <div class="nav" data-p="pEw"><i>🔔</i>แจ้งเตือนล่วงหน้า</div>
   <div class="nav" data-p="pGr"><i>🎓</i>ผลลัพธ์การจบ</div>
-  <div class="foot">✅ v1.0 · ข้อมูลจาก Google Sheets<br>หลักสูตร ปวส.เคมีอุตสาหกรรม<br>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน<br>
+  <div class="foot">✅ v1.1 · ข้อมูลจาก Google Sheets<br>หลักสูตร ปวส.เคมีอุตสาหกรรม<br>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน<br>
     <a href="#" onclick="window.print();return false">🖨️ พิมพ์ / บันทึก PDF</a> · <a href="#" onclick="sessionStorage.clear();location.reload();return false">ออกจากระบบ</a></div>
 </aside>
 
@@ -106,6 +106,8 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
 
   <div id="pOv" class="page">
     <div class="kg" id="kg"></div>
+    <div class="card"><div class="ct"><div><h3>เปรียบเทียบรายปีการศึกษา</h3><p id="ycSub"></p></div><span class="tag">Year-over-Year</span></div>
+      <div class="g2" style="align-items:center"><div><canvas id="chYc" height="220"></canvas></div><div class="tw" style="max-height:none"><table id="tYc"></table></div></div></div>
     <div class="g2">
       <div class="card"><div class="ct"><div><h3>ภาพรวมระดับความเสี่ยงของรายวิชา</h3><p>จำนวนรายวิชา (วิชา×เทอม×รุ่น) ในแต่ละระดับ</p></div><span class="tag">Course Risk Overview</span></div><canvas id="chLv" height="220"></canvas></div>
       <div class="card"><div class="ct"><div><h3>สถานะนักศึกษา</h3><p>ตามรุ่นที่เลือก</p></div><span class="tag">Student Status</span></div><canvas id="chSt" height="220"></canvas></div>
@@ -130,7 +132,7 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
   </div>
 
   <div id="pBn" class="page hide">
-    <div class="card"><div class="ct"><div><h3>รายวิชาคอขวดที่พบซ้ำจากข้อมูลย้อนหลัง</h3><p>พบปัญหาซ้ำ ≥ 2 ครั้ง · แยกปัญหาเชิงระบบออกจากปัญหาเฉพาะเทอม</p></div><span class="tag">Repeat Bottleneck</span></div><canvas id="chBn" height="110"></canvas></div>
+    <div class="card"><div class="ct"><div><h3>รายวิชาคอขวดที่พบซ้ำ (ในช่วงปีที่แสดง)</h3><p>พบปัญหาซ้ำ ≥ 2 ครั้ง · แยกปัญหาเชิงระบบออกจากปัญหาเฉพาะเทอม</p></div><span class="tag">Repeat Bottleneck</span></div><canvas id="chBn" height="110"></canvas></div>
     <div class="card"><div class="tw"><table id="tBn"></table></div></div>
   </div>
 
@@ -190,9 +192,24 @@ const opts=(id,lbl,vals)=>$(id).innerHTML=`<option value="">${lbl}</option>`+val
 const slope=v=>{const m=v.length,mx=(m-1)/2,my=v.reduce((p,q)=>p+q,0)/m;let a=0,b=0;v.forEach((y,i)=>{a+=(i-mx)*(y-my);b+=(i-mx)**2});return b?a/b:0};
 
 function init(){
+  /* ---- จำกัดข้อมูลเฉพาะ N ปีการศึกษาล่าสุด (DASH_YEARS ใน SETTINGS) ---- */
+  const ys=[...new Set(D.courses.map(r=>+r.year))].filter(Boolean).sort((a,b)=>a-b);
+  const Y=ys.slice(-(D.dashYears||3)), inY=y=>Y.includes(+y), inT=t=>inY(String(t).split('/')[0]);
+  D.yearsWin=Y;
+  D.courses=D.courses.filter(r=>inY(r.year));
+  D.courseActions=D.courseActions.filter(a=>inY(a.year));
+  D.cases=D.cases.filter(c=>!c.term||inT(c.term));
+  D.terms=D.terms.filter(t=>t.term&&inT(t.term));
+  D.termLevels=D.termLevels.filter(r=>inT(r['เทอม']));
+  const old=D.bottleneck, bg={};
+  D.courses.filter(r=>r.level!=='ปกติ').forEach(r=>{const x=bg[r.code]||(bg[r.code]={code:r.code,name:r.name,times:0,coh:new Set(),mx:0});x.times++;x.coh.add(r.cohort);x.mx=Math.max(x.mx,r.score)});
+  D.bottleneck=Object.values(bg).filter(x=>x.times>=2).map(x=>{const o=old.find(b=>b.code===x.code)||{};
+    return {code:x.code,name:x.name,times:x.times,cohorts:[...x.coh].sort().join(', '),score:o.score??x.mx,level:o.level||'-',latest:o.latest||'-'}})
+    .sort((a,b)=>b.times-a.times||b.score-a.score);
+
   const u=k=>[...new Set(D.courses.map(r=>r[k]))].filter(String).sort();
   const cs=[...new Set(D.students.map(s=>s.cohort))].filter(String).sort();
-  opts('fY','ทั้งหมด',u('year')); opts('fS','ทั้งหมด',u('sem')); opts('fC','ทั้งหมด',cs);
+  opts('fY','ทั้งหมด ('+Y.length+' ปีล่าสุด)',u('year')); opts('fS','ทั้งหมด',u('sem')); opts('fC','ทั้งหมด',cs);
   opts('fT','เลือกรุ่น',cs); $('fT').value=cs[cs.length-1]||'';
   ['fY','fS','fC'].forEach(id=>$(id).onchange=render); $('fT').onchange=early;
   render();
@@ -204,9 +221,9 @@ function render(){
   const S=D.students.filter(s=>!fC||s.cohort==fC);
   const K=D.cases.filter(c=>(!fC||cohortOf(c.id)==fC)&&(!fY||!c.term||c.term.startsWith(fY))&&(!fS||!c.term||c.term.endsWith('/'+fS)));
   const A=D.courseActions.filter(a=>(!fY||a.year==fY)&&(!fS||a.sem==fS)&&(!fC||!a.cohort||a.cohort==fC));
-  const Tall=D.terms.filter(t=>t.term);
+  const Tall=D.terms;
   const T=Tall.filter(t=>(!fY||t.term.startsWith(fY))&&(!fS||t.term.endsWith('/'+fS)));
-  $('fTag').textContent='⏷ '+([fY&&'ปี '+fY,fS&&'เทอม '+fS,fC&&'รุ่น '+fC].filter(Boolean).join(' · ')||'กำลังแสดงข้อมูลทั้งหมด');
+  $('fTag').textContent='⏷ '+([fY&&'ปี '+fY,fS&&'เทอม '+fS,fC&&'รุ่น '+fC].filter(Boolean).join(' · ')||`กำลังแสดงข้อมูล ${D.yearsWin.length} ปีการศึกษาล่าสุด`);
 
   const n=l=>C.filter(r=>r.level===l).length, risk=n('เฝ้าระวัง')+n('วิกฤต');
   const sn=l=>S.filter(s=>s.level===l).length;
@@ -214,7 +231,7 @@ function render(){
   const active=S.filter(s=>!['จบการศึกษา','พ้นสภาพ/ลาออก'].includes(s.level)).length;
   const latest=D.courses.map(r=>r.year+'/'+r.sem).sort((a,b)=>termNum(b)-termNum(a))[0]||'-';
 
-  $('cTerm').textContent='📅 ปีการศึกษา/ภาคเรียนล่าสุด: '+latest;
+  $('cTerm').textContent=`📅 ช่วงข้อมูล ${D.yearsWin[0]}–${D.yearsWin.at(-1)} (${D.yearsWin.length} ปีการศึกษา) · ล่าสุด ${latest}`;
   $('cOpen').textContent='📌 กำลังติดตาม '+open+' เคส';
   $('cUpd').textContent='🕒 อัปเดต: '+new Date(D.updated).toLocaleString('th-TH');
   $('hk').innerHTML=[['รายวิชาเฝ้าระวัง+วิกฤต',risk,'คิดเป็น '+pct(risk,C.length)+' ของรายวิชา'],['รายวิชาวิกฤต',n('วิกฤต'),'ต้องติดตามใกล้ชิด'],
@@ -222,7 +239,25 @@ function render(){
     ['สำเร็จการศึกษา',sn('จบการศึกษา'),'คน'],['พ้นสภาพ/ลาออก',sn('พ้นสภาพ/ลาออก'),'สะสม']]
     .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join('');
 
-  /* ภาพรวม */
+  /* ---- เปรียบเทียบรายปีการศึกษา ---- */
+  const CY=D.courses.filter(r=>!fC||r.cohort==fC);
+  const YC=D.yearsWin.map(y=>{const c=CY.filter(r=>+r.year===y),reg=c.reduce((s,r)=>s+r.reg,0),sum=k=>c.reduce((s,r)=>s+r[k],0);
+    const tt=Tall.filter(t=>t.term.startsWith(y+'/')),tr=tt.reduce((s,t)=>s+t.reg,0);
+    return {y,n:c.length,reg,pass:reg?sum('pass')/reg:0,f:reg?sum('f')/reg:0,w:reg?sum('w')/reg:0,
+      risk:c.filter(r=>['เฝ้าระวัง','วิกฤต'].includes(r.level)).length,
+      gpa:tr?tt.reduce((s,t)=>s+t.gpa*t.reg,0)/tr:0}});
+  $('ycSub').textContent=`ปีการศึกษา ${D.yearsWin.join(' · ')}${fC?' · รุ่น '+fC:''} (ไม่ขึ้นกับตัวกรองปี/เทอม)`;
+  const dl=(a,b,good)=>{if(b==null)return '';const d=a-b,up=d>=0;return ` <small style="color:${(up===good)?'#2f7a48':'#b23431'}">${up?'▲':'▼'}${Math.abs(d*100).toFixed(1)}</small>`};
+  tbl('tYc',['ปีการศึกษา','รายวิชา','ลงทะเบียน','% ผ่าน','% F','% W','GPA เฉลี่ย','เฝ้าระวัง+วิกฤต'],
+    YC.map((r,i)=>{const p=YC[i-1];return [`<b>${r.y}</b>`,r.n,r.reg,(r.pass*100).toFixed(1)+'%'+dl(r.pass,p?.pass,true),(r.f*100).toFixed(1)+'%'+dl(r.f,p?.f,false),
+      (r.w*100).toFixed(1)+'%',r.gpa.toFixed(2),`${r.risk} (${pct(r.risk,r.n)})`]}));
+  mk('chYc',{data:{labels:YC.map(r=>'ปี '+r.y),datasets:[
+    {type:'bar',label:'% ผ่าน',data:YC.map(r=>+(r.pass*100).toFixed(1)),backgroundColor:'#4fa36a',borderRadius:6,datalabels:{display:true,anchor:'end',align:'top',formatter:v=>v+'%'}},
+    {type:'bar',label:'% F',data:YC.map(r=>+(r.f*100).toFixed(1)),backgroundColor:'#d9534f',borderRadius:6},
+    {type:'line',label:'GPA เฉลี่ย',data:YC.map(r=>+r.gpa.toFixed(2)),borderColor:'#2d5ea8',backgroundColor:'#2d5ea8',borderWidth:3,yAxisID:'y2',datalabels:{display:true,align:'top',color:'#2d5ea8'}}]},
+    options:{plugins:{legend:{position:'bottom'}},scales:{y:{min:0,max:110,ticks:{callback:v=>v<=100?v:''}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false}}}}});
+
+  /* ---- ภาพรวม ---- */
   $('kg').innerHTML=kc('รายวิชาทั้งหมด',C.length,'วิชา×เทอม×รุ่น ตามตัวกรอง')+kc('ปกติ',n('ปกติ'),pct(n('ปกติ'),C.length),'ok')
     +kc('เตือน',n('เตือน'),pct(n('เตือน'),C.length),'warn')+kc('เฝ้าระวัง',n('เฝ้าระวัง'),pct(n('เฝ้าระวัง'),C.length),'watch')
     +kc('วิกฤต',n('วิกฤต'),pct(n('วิกฤต'),C.length),'crit')+kc('เคสติดตามที่ยังเปิด',open,'จาก '+K.length+' บันทึก','crit');
@@ -232,13 +267,16 @@ function render(){
   mk('chSt',{type:'doughnut',data:{labels:sl,datasets:[{data:sl.map(sn),backgroundColor:[...LC,'#2d5ea8','#aab3c0'],borderWidth:2}]},
     options:{cutout:'62%',plugins:{legend:{position:'right'},datalabels:{display:c=>c.dataset.data[c.dataIndex]>0,color:'#fff',font:{weight:700}}}}});
 
-  /* Executive Brief */
+  /* ---- Executive Brief ---- */
   const B=[];
   B.push(['b-blue','📊 สถานการณ์รวมระดับรายวิชา',`รายวิชาทั้งหมด <b>${C.length}</b> รายการ · เฝ้าระวัง+วิกฤต <b>${risk}</b> (${pct(risk,C.length)}) · เตือน <b>${n('เตือน')}</b> · ปกติ ${n('ปกติ')}`]);
-  if(Tall.length>=2){const a=Tall[Tall.length-1],b=Tall[Tall.length-2],up=a.pass>=b.pass;
+  if(YC.length>=2){const a=YC.at(-1),b=YC.at(-2),good=a.pass>=b.pass&&a.f<=b.f;
+    B.push([good?'b-grn':'b-yel',`📆 เปรียบเทียบปีการศึกษา ${b.y} → ${a.y}`,`อัตราผ่าน ${(b.pass*100).toFixed(1)}% → <b>${(a.pass*100).toFixed(1)}%</b> · อัตรา F ${(b.f*100).toFixed(1)}% → <b>${(a.f*100).toFixed(1)}%</b> · GPA เฉลี่ย ${b.gpa.toFixed(2)} → <b>${a.gpa.toFixed(2)}</b> · รายวิชาเฝ้าระวัง+วิกฤต ${b.risk} → <b>${a.risk}</b>`
+      +(YC.length>=3?` · ภาพรวม ${YC.length} ปี: อัตราผ่าน${a.pass>=YC[0].pass?'<b>ดีขึ้น</b>':'<b>ลดลง</b>'}เมื่อเทียบกับปี ${YC[0].y}`:'')])}
+  if(Tall.length>=2){const a=Tall.at(-1),b=Tall.at(-2),up=a.pass>=b.pass;
     B.push([up?'b-grn':'b-red','📅 เทอมล่าสุดเทียบเทอมก่อน',`${a.term}: อัตราผ่าน <b>${(a.pass*100).toFixed(1)}%</b> (${up?'▲ เพิ่มขึ้น':'▼ ลดลง'} ${Math.abs((a.pass-b.pass)*100).toFixed(1)} จุด จาก ${b.term}) · อัตรา F ${(a.f*100).toFixed(1)}% · GPA เฉลี่ย ${a.gpa.toFixed(2)} (เทอมก่อน ${b.gpa.toFixed(2)})`])}
   if(Tall.length>=3){const sf=slope(Tall.map(t=>t.f)),sg=slope(Tall.map(t=>t.gpa)),worst=[...Tall].sort((p,q)=>q.score-p.score)[0];
-    B.push([sf<0?'b-grn':'b-yel','📈 แนวโน้มระยะยาว ('+Tall.length+' เทอม)',`อัตรา F ${sf<-0.005?'<b>ลดลงต่อเนื่อง</b>':sf>0.005?'<b>เพิ่มขึ้น</b>':'ค่อนข้างคงที่'} เฉลี่ย ${(sf*100).toFixed(1)} จุด/เทอม · GPA เฉลี่ย ${sg>0.02?'<b>ดีขึ้น</b>':sg<-0.02?'<b>ลดลง</b>':'คงที่'} (${sg>=0?'+':''}${sg.toFixed(2)}/เทอม) · เทอมที่หนักที่สุดคือ ${worst.term}`])}
+    B.push([sf<0?'b-grn':'b-yel','📈 แนวโน้มรายเทอม ('+Tall.length+' เทอม)',`อัตรา F ${sf<-0.005?'<b>ลดลงต่อเนื่อง</b>':sf>0.005?'<b>เพิ่มขึ้น</b>':'ค่อนข้างคงที่'} เฉลี่ย ${(sf*100).toFixed(1)} จุด/เทอม · GPA เฉลี่ย ${sg>0.02?'<b>ดีขึ้น</b>':sg<-0.02?'<b>ลดลง</b>':'คงที่'} (${sg>=0?'+':''}${sg.toFixed(2)}/เทอม) · เทอมที่หนักที่สุดคือ ${worst.term}`])}
   const top=[...C].filter(r=>['เฝ้าระวัง','วิกฤต'].includes(r.level)).sort((a,b)=>b.score-a.score).slice(0,3);
   if(top.length)B.push(['b-red','🚨 รายวิชาที่ต้องเร่งแก้',top.map(r=>`<b>${r.name}</b> (รุ่น ${r.cohort}, ${r.year}/${r.sem}, ${r.level})`).join(' · ')]);
   const bnF=D.bottleneck.filter(b=>!fC||String(b.cohorts).includes(fC));
@@ -251,40 +289,40 @@ function render(){
   B.push(['b-grn','💡 ข้อเสนอแนะ','<ul style="margin:4px 0 0 18px;padding:0">'+rec.map(x=>`<li>${x}</li>`).join('')+'</ul>']);
   $('brief').innerHTML=B.map(b=>`<div class="brief ${b[0]}"><h4>${b[1]}</h4><div>${b[2]}</div></div>`).join('');
 
-  /* แนวโน้ม */
+  /* ---- แนวโน้มรายเทอม ---- */
   mk('chTr',{data:{labels:T.map(t=>t.term),datasets:[
     {type:'line',label:'% ผ่าน',data:T.map(t=>+(t.pass*100).toFixed(1)),borderColor:'#4fa36a',backgroundColor:'#4fa36a',tension:.35,borderWidth:3,yAxisID:'y',datalabels:{display:true,align:'top',formatter:v=>v+'%'}},
     {type:'bar',label:'% F',data:T.map(t=>+(t.f*100).toFixed(1)),backgroundColor:'#d9534f',borderRadius:6,yAxisID:'y'},
     {type:'bar',label:'% W',data:T.map(t=>+(t.w*100).toFixed(1)),backgroundColor:'#e8873b',borderRadius:6,yAxisID:'y'},
     {type:'line',label:'GPA เฉลี่ย',data:T.map(t=>t.gpa),borderColor:'#2d5ea8',backgroundColor:'#2d5ea8',borderDash:[6,4],tension:.35,borderWidth:3,yAxisID:'y2'}]},
-    options:{plugins:{legend:{position:'bottom'}},scales:{y:{min:0,max:100,title:{display:true,text:'%'}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false},title:{display:true,text:'GPA'}}}}});
+    options:{plugins:{legend:{position:'bottom'}},scales:{y:{min:0,max:110,ticks:{callback:v=>v<=100?v:''},title:{display:true,text:'%'}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false},title:{display:true,text:'GPA'}}}}});
   const TL=D.termLevels.filter(r=>r['เทอม']&&T.some(t=>t.term===r['เทอม']));
   mk('chTl',{type:'bar',data:{labels:TL.map(r=>r['เทอม']),datasets:LV.map((l,i)=>({label:l,data:TL.map(r=>+r[l]||0),backgroundColor:LC[i],borderRadius:4}))},
     options:{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,ticks:{stepSize:2}}}}});
   tbl('tTr',['เทอม','ลงทะเบียน','% ผ่าน','% F','% W','% U/I','GPA เฉลี่ย','RiskScore'],
     T.map(t=>[t.term,t.reg,(t.pass*100).toFixed(1)+'%',(t.f*100).toFixed(1)+'%',(t.w*100).toFixed(1)+'%',(t.ui*100).toFixed(1)+'%',t.gpa.toFixed(2),t.score.toFixed(1)]));
 
-  /* แผนติดตามเฝ้าระวัง */
+  /* ---- แผนติดตามเฝ้าระวัง ---- */
   mk('chCause',{type:'bar',data:{labels:causes.map(c=>c[0]),datasets:[{data:causes.map(c=>c[1]),backgroundColor:'#2d5ea8',borderRadius:8,barThickness:34}]},
     options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end'}},layout:{padding:{right:30}},scales:{x:{ticks:{stepSize:1}}}}});
   tbl('tWl',['ปี','เทอม','รหัสวิชา','ชื่อวิชา','ระดับ (ตอนบันทึก)','ระดับรวมปัจจุบัน','สาเหตุ','รายละเอียด','แนวทางติดตาม/ปรับปรุง','ผู้รับผิดชอบ','ผลติดตาม','สถานะ'],
     [...A].sort((a,b)=>LV.indexOf(b.level)-LV.indexOf(a.level)||termNum(b.year+'/'+b.sem)-termNum(a.year+'/'+a.sem))
       .map(a=>[a.year,a.sem,a.code,`<b>${a.name}</b>`,pill(a.level),pill(a.nowLevel),a.cause,a.detail,a.plan,a.owner,a.result,a.caseStatus]));
 
-  /* Top risk */
+  /* ---- Top risk ---- */
   const R=[...C].sort((a,b)=>b.score-a.score), R10=R.filter(r=>RISK.includes(r.level)).slice(0,10);
   mk('chTop',{type:'bar',data:{labels:R10.map(r=>`${r.name} (รุ่น ${r.cohort}, ${r.year}/${r.sem})`),datasets:[{data:R10.map(r=>r.score),backgroundColor:R10.map(r=>LC[LV.indexOf(r.level)]),borderRadius:6}]},
     options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end',formatter:v=>v.toFixed(1)}},layout:{padding:{right:36}},scales:{x:{title:{display:true,text:'RiskScore'}}}}});
   tbl('tTop',['เทอม','รุ่น','รหัสวิชา','ชื่อวิชา','ลงทะเบียน','F','W','U/I','% ผ่าน','RiskScore','ระดับ'],
     R.map(r=>[r.year+'/'+r.sem,r.cohort,r.code,`<b>${r.name}</b>`,r.reg,r.f,r.w,r.ui,pct(r.pass,r.reg),r.score.toFixed(2),pill(r.level)]));
 
-  /* คอขวด */
+  /* ---- คอขวด ---- */
   mk('chBn',{type:'bar',data:{labels:bnF.map(b=>b.name),datasets:[{label:'จำนวนครั้งที่พบปัญหา',data:bnF.map(b=>b.times),backgroundColor:'#e8873b',borderRadius:8}]},
     options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end'}},layout:{padding:{right:30}},scales:{x:{ticks:{stepSize:1}}}}});
   tbl('tBn',['รหัสวิชา','ชื่อวิชา','ครั้งที่พบปัญหา','รุ่นที่พบปัญหา','RiskScore สะสม','ระดับสะสม','ระดับล่าสุด'],
-    bnF.map(b=>[b.code,`<b>${b.name}</b>`,b.times,b.cohorts,b.score.toFixed(2),pill(b.level),pill(b.latest)]));
+    bnF.map(b=>[b.code,`<b>${b.name}</b>`,b.times,b.cohorts,(+b.score).toFixed(2),pill(b.level),pill(b.latest)]));
 
-  /* นักศึกษา */
+  /* ---- นักศึกษา ---- */
   $('kSt').innerHTML=kc('วิกฤต',sn('วิกฤต'),'ต้องพบรายบุคคล','crit')+kc('เฝ้าระวัง',sn('เฝ้าระวัง'),'ติดตามใกล้ชิด','watch')
     +kc('เตือน',sn('เตือน'),'แจ้งเตือนล่วงหน้า','warn')+kc('ปกติ',sn('ปกติ'),'กำลังศึกษา','ok');
   tbl('tSt',['รหัส','ชื่อ-สกุล','รุ่น','เทอมล่าสุด','GPAX','หน่วยกิตสะสม','ความก้าวหน้า','F','W','ระดับ'],
@@ -293,7 +331,7 @@ function render(){
     [...K].sort((a,b)=>isOpen(b)-isOpen(a)||termNum(b.term)-termNum(a.term)).map(c=>[c.term||'-',c.id,`<b>${c.name}</b>`,c.type,c.cause,c.detail,c.action,c.result,
       `<span class="pill ${isOpen(c)?'L-วิกฤต':'L-ปกติ'}">${c.caseStatus}</span>`,pill(c.level)]));
 
-  /* ผลลัพธ์การจบ */
+  /* ---- ผลลัพธ์การจบ ---- */
   const grad=sn('จบการศึกษา'),drop=sn('พ้นสภาพ/ลาออก'),adm=K.filter(c=>c.type==='ไม่จบตามเกณฑ์/ธุรการ');
   $('kGr').innerHTML=kc('นักศึกษาในหลักสูตร',S.length,'ตามตัวกรองรุ่น')+kc('สำเร็จการศึกษา',grad,pct(grad,S.length),'ok')
     +kc('กำลังศึกษา',active,pct(active,S.length))+kc('พ้นสภาพ/ลาออก',drop,pct(drop,S.length),'crit')
