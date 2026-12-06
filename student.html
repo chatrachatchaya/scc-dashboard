@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1f3c74">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <title>เช็กสถานะการเรียน · ปวส.เคมีอุตสาหกรรม</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
@@ -17,42 +18,107 @@ body{margin:0;font-family:Prompt,sans-serif;background:var(--bg);color:var(--txt
 .top{background:var(--navy);color:#fff;border-radius:14px;padding:22px;position:relative}
 .top h1{margin:0;font-size:21px;padding-right:96px;line-height:1.35;font-weight:600}.top .sub{opacity:.85;font-size:14px;margin-top:6px;line-height:1.6}
 .out{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:7px 12px;font:13px Prompt;cursor:pointer}
+
+/* ---------- แบนเนอร์สถานะ ---------- */
 .status{margin-top:16px;border-radius:10px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--txt);border:1px solid var(--line)}
 .status .ic{width:12px;height:12px;border-radius:50%;margin-top:8px;flex-shrink:0;background:#9aa3af}
 .status h2{margin:0;font-size:18px;font-weight:600}.status p{margin:3px 0 0;line-height:1.6;font-size:14px;color:#3b4556}
 .status.s-ปกติ{background:#f3f9f5;border-color:#d5e9db}.s-ปกติ .ic{background:var(--ok)}
 .status.s-เตือน{background:#fdf9ef;border-color:#f0e2bd}.s-เตือน .ic{background:var(--warn)}
 .status.s-เฝ้าระวัง{background:#fdf6f0;border-color:#f3d6bf}.s-เฝ้าระวัง .ic{background:var(--watch)}
-.status.s-วิกฤต{background:#fdf4f4;border-color:#efcfce}.s-วิกฤต .ic{background:var(--crit)}
+.status.s-วิกฤต{background:#c7403c;border-color:#e7807c;color:#fff;box-shadow:0 0 0 3px rgba(231,128,124,.35)}
+.status.s-วิกฤต p{color:#fff3f2}
+.s-วิกฤต .ic{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
 .status.s-จบการศึกษา{background:#f3f6fb;border-color:#d3deef}.s-จบการศึกษา .ic{background:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:rgba(0,0,0,.07);border-radius:999px;padding:3px 11px;font-size:13px;font-weight:500;line-height:1.5}
+.s-วิกฤต .chips span{background:rgba(255,255,255,.22);color:#fff}
+
+/* ---------- ตัวเลขสรุป ---------- */
 .kg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
 .k{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
 .k b{font-size:13px;font-weight:400;color:var(--mut)}.k span{display:block;font-size:28px;font-weight:600;margin-top:2px}.k small{color:var(--mut);font-size:12px}
+.k.bad{background:#fdeceb;border-color:#e39c99}
+.k.bad b,.k.bad small{color:#a83230}.k.bad span{color:#b3302d}
+
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .card{background:#fff;border-radius:12px;padding:18px 20px;margin-top:14px;border:1px solid var(--line)}
 .card h3{margin:0 0 4px;font-size:16px;font-weight:600}.card .d{color:var(--mut);font-size:13px;margin-bottom:12px;line-height:1.6}
 .bar{height:12px;background:#eceff3;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
-.meter{position:relative;height:14px;border-radius:8px;margin:50px 6px 36px;display:flex}
-.meter div{height:100%}
-.meter .mk{position:absolute;top:-8px;bottom:-8px;width:2px;margin-left:-1px;background:var(--navy);z-index:2}
-.meter .arw{position:absolute;top:-16px;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--navy);z-index:3}
-.meter .pin{position:absolute;top:-44px;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;background:var(--navy);color:#fff;padding:3px 10px;border-radius:6px;z-index:3}
-.meter .lb{position:absolute;top:20px;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
-.meter .lb:before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:#b8c0cc}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
-.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+
+/* ---------- แถบ GPAX (เกจ) ---------- */
+.gapbox{display:flex;gap:14px;align-items:center;border-radius:10px;padding:12px 14px;margin:0 0 4px;background:var(--bg2);border:1px solid var(--bc)}
+.gapbox .num{flex:none;text-align:center;min-width:76px}
+.gapbox .num b{display:block;font-size:30px;line-height:1;font-weight:700;color:var(--fc)}
+.gapbox .num small{display:block;font-size:11px;color:var(--fc);margin-top:4px;opacity:.9}
+.gapbox .tx{font-size:14px;line-height:1.55}
+.gapbox .tx b{display:block;font-size:16px;font-weight:600;color:var(--fc)}
+.meter{position:relative;height:18px;margin:56px 6px 58px}
+.track{display:flex;height:100%;border-radius:9px;overflow:hidden}
+.seg{height:100%;flex:none;position:relative}
+.seg i{position:absolute;left:0;top:0;bottom:0}
+.gapseg{position:absolute;top:0;bottom:0;z-index:1}
+.meter .th{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#4b5563;border-radius:1px;z-index:2}
+.meter .mk{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;border-radius:2px;z-index:3}
+.meter .arw{position:absolute;top:-18px;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid;z-index:3}
+.meter .pin{position:absolute;top:-46px;font-size:13px;font-weight:600;white-space:nowrap;color:#fff;padding:3px 10px;border-radius:6px;z-index:4}
+.meter .lb{position:absolute;top:27px;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.meter .lb.r0:before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:4px;background:#b8c0cc}
+.meter .lb.r1{top:43px}
+.zones{display:grid;gap:6px;margin-top:2px}
+.zr{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;font-size:14px;border:1px solid transparent;color:var(--mut)}
+.zr i{width:12px;height:12px;border-radius:4px;flex:none;background:var(--c)}
+.zr .rg{margin-left:auto;font-size:13px;white-space:nowrap}
+.zr .here{font-size:12px;background:var(--c);color:#fff;border-radius:999px;padding:1px 9px;font-weight:500;white-space:nowrap}
+.zr.on{background:var(--bg2);border-color:var(--bc);color:var(--txt);font-weight:600}
+.goals{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.goals h4{margin:0 0 6px;font-size:14px;font-weight:600}
+.goal{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;padding:4px 0}
+.goal i{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+.goal b{font-weight:600}
+.goals .mut{margin-top:4px}
+
+/* ---------- การ์ดวิชา F ---------- */
+.fcard{border-color:#eab5b3;background:#fffafa}
+.fcard h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#a83230;font-size:17px}
+.fbadge{width:30px;height:30px;border-radius:8px;background:#d9534f;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:16px}
+.fcard .cnt{margin-left:auto;font-size:13px;font-weight:500;background:#fae6e5;border-radius:999px;padding:3px 11px}
+.imp{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #f0d4d2;border-radius:10px;padding:12px 14px;margin:2px 0 10px}
+.imp div{text-align:center;flex:none}
+.imp small{display:block;font-size:12px;color:var(--mut)}
+.imp b{display:block;font-size:26px;line-height:1.2;font-weight:700}
+.imp .now b{color:#b3302d}.imp .was b{color:#2f7a48}
+.imp .tx b{display:inline;font-size:inherit;line-height:inherit;color:#b3302d}
+.imp .arrow{color:var(--mut);font-size:20px}
+.imp .tx{text-align:left;flex:1;font-size:13px;line-height:1.6;color:#3b4556}
+.fi{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #f0d4d2;border-radius:10px;padding:12px 14px;margin-top:8px}
+.fg{flex:none;width:46px;height:46px;border-radius:10px;background:#d9534f;color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center}
+.fi.done{opacity:.8;border-color:var(--line)}
+.fi.done .fg{background:#4fa36a}
+.fi b{display:block;font-weight:600;line-height:1.45;font-size:15px}
+.fi .code{display:block;font-size:12px;color:var(--mut);margin-top:1px}
+.tg{display:inline-block;font-size:12px;padding:2px 8px;border-radius:6px;margin:6px 6px 0 0;background:#fae6e5;color:#a83230;font-weight:500}
+.tg.ok{background:#e8f4ec;color:#2f7a48}
+.fnote{margin-top:12px;font-size:12px;color:var(--mut);line-height:1.6}
+
+/* ---------- ตารางเทอม ---------- */
 details{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
 summary{padding:13px 16px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f7f8fa;list-style:none}
 summary::-webkit-details-marker{display:none}summary:before{content:"▸ ";color:var(--mut)}details[open] summary:before{content:"▾ "}
 summary small{font-weight:400;color:var(--mut)}
+summary .tf{font-size:12px;font-weight:600;background:#d9534f;color:#fff;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:1px}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
 th{background:#fafbfc;font-weight:600}td.c,th.c{text-align:center;width:56px}
+tr.rf td{background:#fdf1f0}
+tr.rf td:first-child{color:#a83230;font-weight:600}
 .code{display:block;font-size:12px;color:var(--mut)}
 .g{display:inline-block;min-width:38px;text-align:center;padding:2px 8px;border-radius:6px;font-weight:600}
-.gA{background:#e8f4ec;color:#2f7a48}.gB{background:#e6edf8;color:#2d5ea8}.gC{background:#fbf3df;color:#8a6210}.gD{background:#fcebdc;color:#a85416}.gF{background:#fae6e5;color:#a83230}.gS{background:#eef0f3;color:#5b6573}
+.gA{background:#e8f4ec;color:#2f7a48}.gB{background:#e6edf8;color:#2d5ea8}.gC{background:#fbf3df;color:#8a6210}.gD{background:#fcebdc;color:#a85416}.gF{background:#d9534f;color:#fff}.gS{background:#eef0f3;color:#5b6573}
 .chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
 .chk div{padding:10px 12px;border-radius:8px;font-size:14px;background:#f7f8fa;line-height:1.5;border:1px solid var(--line)}
 .chk .y{background:#f3f9f5;border-color:#d5e9db}
+.chk .f{background:#fdf1f0;border-color:#eab5b3;color:#a83230;font-weight:600}
+.chk .f .mut{color:#a83230;font-weight:400}
 .tip{background:#fbf8f0;border:1px solid #efe6cf;border-radius:10px;padding:14px 16px;line-height:1.75;font-size:15px}
 .chartbox{position:relative;height:280px}
 .mut{color:var(--mut);font-size:13px}
@@ -78,6 +144,10 @@ th{background:#fafbfc;font-weight:600}td.c,th.c{text-align:center;width:56px}
   table{font-size:13px}th,td{padding:9px 10px}
   .chk{grid-template-columns:1fr}
   .meter .lb{font-size:10px}
+  .gapbox{gap:10px;padding:12px}.gapbox .num{min-width:64px}.gapbox .num b{font-size:26px}.gapbox .tx{font-size:13px}.gapbox .tx b{font-size:15px}
+  .zr{padding:8px 10px;font-size:13px;gap:8px}.zr .rg{font-size:12px}
+  .imp{flex-wrap:wrap}.imp .tx{flex-basis:100%}
+  .fcard .cnt{margin-left:0}
 }
 @media print{.out,#login{display:none}details{break-inside:avoid}}
 </style>
@@ -103,11 +173,15 @@ th{background:#fafbfc;font-weight:600}td.c,th.c{text-align:center;width:56px}
 
   <div class="row">
     <div class="card"><h3>GPAX ของฉันอยู่ตรงไหน</h3><div class="d" id="mDesc"></div>
-      <div class="meter" id="meter"></div>
-      <div class="legend"><span style="--c:#f2c2c0">วิกฤต</span><span style="--c:#f7d5b6">เฝ้าระวัง</span><span style="--c:#f5e4b5">เตือน</span><span style="--c:#cbe6d3">ปกติ</span></div></div>
+      <div id="gap"></div>
+      <div class="meter" id="meter" role="img"></div>
+      <div class="zones" id="zones"></div>
+      <div class="goals" id="goals" hidden></div></div>
     <div class="card"><h3>ความก้าวหน้าสู่การจบ</h3><div class="d" id="pDesc"></div><div class="bar"><i id="pBar"></i></div>
       <div class="mut" style="margin-top:8px" id="pNote"></div></div>
   </div>
+
+  <div class="card fcard" id="fcard" hidden></div>
 
   <div class="card"><h3>คำแนะนำสำหรับฉัน</h3><div class="tip" id="tip"></div></div>
 
@@ -128,6 +202,7 @@ th{background:#fafbfc;font-weight:600}td.c,th.c{text-align:center;width:56px}
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbzP4sUxwpifYrTTPXzsv5t4hND8UzKBVc8A_284Rtjvf8HhdF_P8j0s3ylLIMZzMT6CeQ/exec';
 const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function fmtId(el){ const d=el.value.replace(/\D/g,'').slice(0,12); el.value=d.length>11?d.slice(0,11)+'-'+d.slice(11):d; }
 
@@ -141,7 +216,7 @@ async function login(){
     if(!r.ok){$('err').textContent=r.msg;sessionStorage.clear();return}
     sessionStorage.setItem('scc_sid',id); sessionStorage.setItem('scc_pin',pin);
     $('login').remove(); $('app').classList.remove('hide');
-    try{render(r.data)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="card" style="color:#a83230">แสดงผลไม่สำเร็จ: ${e.message}</div>`);console.error(e)}
+    try{render(r.data)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="card" style="color:#a83230">แสดงผลไม่สำเร็จ: ${esc(e.message)}</div>`);console.error(e)}
     window.scrollTo(0,0);
   }catch(e){$('err').textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'}
 }
@@ -149,12 +224,47 @@ if(sessionStorage.getItem('scc_sid')){$('sid').value=sessionStorage.getItem('scc
 
 const gcls=g=>'g g'+(g[0]==='A'?'A':g[0]==='B'?'B':g[0]==='C'?'C':g[0]==='D'?'D':g==='F'?'F':'S');
 const termKey=g=>`${g.year}/${g.sem}`, tnum=t=>{const[a,b]=t.split('/');return +a*10+ +b};
+const f2=v=>(+v).toFixed(2);
+const ceil2=v=>Math.ceil(v*100-1e-9)/100;
+const isPass=g=>/^[ABCD]/.test(g)||g==='S';
 
 function render(D){
   const P=D.profile, lv=P.level||'-';
   $('nm').textContent=P.name||P.id;
-  $('meta').innerHTML=`รหัส ${P.id} · รุ่น ${P.cohort}<br>สถานภาพ: ${P.status} · ข้อมูลถึงเทอม ${P.term||'-'}`;
+  $('meta').innerHTML=`รหัส ${esc(P.id)} · รุ่น ${esc(P.cohort)}<br>สถานภาพ: ${esc(P.status)} · ข้อมูลถึงเทอม ${esc(P.term||'-')}`;
 
+  /* ===== เกณฑ์ตามหน่วยกิตสะสม และโซนของ GPAX ===== */
+  const band=[...D.bands].filter(b=>b.from!=='').sort((a,b)=>b.from-a.from).find(b=>P.credits>=+b.from)||D.bands[0];
+  const cr=+band.crit, wn=+band.warn;
+  const wa=(band.watch===''||isNaN(+band.watch))?cr:+band.watch;
+  const LIVE=['ปกติ','เตือน','เฝ้าระวัง','วิกฤต'].includes(lv);
+  const gp=Math.min(Math.max(P.gpax,0),4), MAXV=gp>3?4:3;
+  const Z0=[
+    {name:'วิกฤต',   hi:cr, c:'#d9534f', s:'#f6cfcd', bg:'#fdf0ef', bc:'#e8a9a7', d:'#b3302d'},
+    {name:'เฝ้าระวัง',hi:wa, c:'#e8873b', s:'#f9dcc3', bg:'#fef4ea', bc:'#f0c49f', d:'#b45a15'},
+    {name:'เตือน',    hi:wn, c:'#d9a21b', s:'#f7e7b8', bg:'#fcf6e1', bc:'#ecd596', d:'#8a6210'},
+    {name:'ปกติ',     hi:MAXV,c:'#3f8f5a', s:'#d3ead9', bg:'#eef7f1', bc:'#b7dcc3', d:'#2f7a48'}];
+  let lo0=0; const Z=[];
+  Z0.forEach((z,i)=>{const last=i===Z0.length-1, hi=last?MAXV:Math.min(Math.max(z.hi,lo0),MAXV);
+    if(last||hi>lo0){Z.push({...z,lo:lo0,hi});lo0=hi}});
+  let zi=Z.findIndex(z=>gp<z.hi); if(zi<0)zi=Z.length-1;
+  const Zc=Z[zi], Zn=Z[zi+1];
+  const x=v=>v/MAXV*100;
+  const gapNow=Zn?Math.max(.01,Math.round((Zc.hi-gp)*100)/100):0;
+  const critical=LIVE&&zi===0&&Z.length>1;
+
+  /* ===== วิชา F ===== */
+  const needTotal=g=>tnum(termKey(g));
+  const fAll=D.grades.filter(g=>g.grade==='F').map(g=>{
+    const re=D.grades.filter(h=>h.code===g.code&&needTotal(h)>needTotal(g)&&isPass(h.grade)).sort((a,b)=>needTotal(a)-needTotal(b))[0];
+    return {g,re};
+  });
+  const fOpen=fAll.filter(o=>!o.re), fDone=fAll.filter(o=>o.re);
+  const fOpenCodes=new Set(fOpen.map(o=>o.g.code));
+  const reqMap=new Map(D.required.map(r=>[r.code,r]));
+  const fCredit=fOpen.reduce((s,o)=>s+(+o.g.credit||0),0);
+
+  /* ===== แบนเนอร์สถานะ ===== */
   const ST={'ปกติ':['ผลการเรียนอยู่ในเกณฑ์ปกติ','รักษาระดับนี้ไว้ และลงทะเบียนให้ครบตามแผนการเรียน'],
     'เตือน':['ระดับเตือน — ควรระวัง','GPAX ใกล้เกณฑ์ขั้นต่ำ ตั้งใจเรียนเทอมหน้าเพื่อดึง GPAX ขึ้น'],
     'เฝ้าระวัง':['ระดับเฝ้าระวัง — ต้องปรับปรุง','ควรพบอาจารย์ที่ปรึกษาเพื่อวางแผนการเรียนเทอมถัดไป'],
@@ -162,45 +272,87 @@ function render(D){
     'จบการศึกษา':['สำเร็จการศึกษาแล้ว','ขอแสดงความยินดีกับความสำเร็จ'],
     'พ้นสภาพ/ลาออก':['พ้นสภาพ / ลาออก','หากมีข้อสงสัย กรุณาติดต่องานทะเบียนหรืออาจารย์ที่ปรึกษา']};
   const s=ST[lv]||['ยังไม่มีผลการเรียน','ระบบจะแสดงผลเมื่อมีเกรดเทอมแรก'];
+  const chips=[];
+  if(LIVE&&Zn)chips.push(`GPAX ${f2(P.gpax)} ต่ำกว่าเกณฑ์ ${f2(Zc.hi)}`);
+  if(P.f>0&&lv!=='จบการศึกษา')chips.push(`ได้ F ${P.f} วิชา`);
   $('st').className='status s-'+(ST[lv]?lv:'x');
-  $('st').innerHTML=`<div class="ic"></div><div><h2>${s[0]}</h2><p>${s[1]}</p></div>`;
+  $('st').innerHTML=`<div class="ic"></div><div><h2>${s[0]}</h2><p>${s[1]}</p>${chips.length?'<div class="chips">'+chips.map(c=>`<span>${c}</span>`).join('')+'</div>':''}</div>`;
 
+  /* ===== ตัวเลขสรุป ===== */
   const pctDone=Math.min(100,P.credits/D.totalCredits*100);
-  $('kg').innerHTML=[['GPAX',P.gpax.toFixed(2),P.official?'ใบรายงาน: '+P.official:'ค่าเฉลี่ยสะสม'],['GPA เทอมล่าสุด',P.lastGpa.toFixed(2),P.term||''],
-    ['หน่วยกิตที่ได้',P.credits,'จาก '+D.totalCredits],['วิชาที่ได้ F',P.f,P.f?'ต้องลงเรียนใหม่':'ไม่มี'],['วิชาที่ถอน (W)',P.w,P.w?'':'ไม่มี']]
-    .map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('');
+  $('kg').innerHTML=[['GPAX',f2(P.gpax),P.official?'ใบรายงาน: '+P.official:'ค่าเฉลี่ยสะสม',critical],['GPA เทอมล่าสุด',f2(P.lastGpa),P.term||'',false],
+    ['หน่วยกิตที่ได้',P.credits,'จาก '+D.totalCredits,false],['วิชาที่ได้ F',P.f,P.f?'ต้องลงเรียนใหม่':'ไม่มี',P.f>0],['วิชาที่ถอน (W)',P.w,P.w?'':'ไม่มี',false]]
+    .map(k=>`<div class="k${k[3]?' bad':''}"><b>${k[0]}</b><span>${esc(k[1])}</span><small>${esc(k[2])}</small></div>`).join('');
 
-  const band=[...D.bands].filter(b=>b.from!=='').sort((a,b)=>b.from-a.from).find(b=>P.credits>=+b.from)||D.bands[0];
-  const cr=+band.crit, wa=+band.watch, wn=+band.warn, x=v=>v/4*100;
-  $('mDesc').textContent=`เกณฑ์สำหรับหน่วยกิตสะสม ${band.from}+ : ต่ำกว่า ${cr.toFixed(2)} วิกฤต`+(wa>cr?` · ต่ำกว่า ${wa.toFixed(2)} เฝ้าระวัง`:'')+` · ต่ำกว่า ${wn.toFixed(2)} เตือน`;
-  const gp=Math.min(Math.max(P.gpax,0),4), pos=x(gp), lblPos=Math.min(90,Math.max(10,pos));
-  const zone=gp<cr?['วิกฤต','#d9534f']:gp<wa?['เฝ้าระวัง','#e8873b']:gp<wn?['เตือน','#c8921f']:['ปกติ','#3f8f5a'];
-  const ticks=[...new Set([0,cr,wa,wn,4].map(v=>v.toFixed(2)))];
-  $('meter').innerHTML=
-    `<div style="width:${x(cr)}%;background:#f2c2c0;border-radius:8px 0 0 8px"></div>`+
-    `<div style="width:${x(wa)-x(cr)}%;background:#f7d5b6"></div>`+
-    `<div style="width:${x(wn)-x(wa)}%;background:#f5e4b5"></div>`+
-    `<div style="flex:1;background:#cbe6d3;border-radius:0 8px 8px 0"></div>`+
-    `<span class="pin" style="left:${lblPos}%;background:${zone[1]}">GPAX ${P.gpax.toFixed(2)} · ${zone[0]}</span>`+
-    `<span class="arw" style="left:${pos}%;border-top-color:${zone[1]}"></span>`+
-    `<span class="mk" style="left:${pos}%;background:${zone[1]}"></span>`+
-    ticks.map(v=>`<span class="lb" style="left:${x(+v)}%">${v}</span>`).join('');
+  /* ===== แถบ GPAX ===== */
+  $('mDesc').textContent=`เกณฑ์ตามหน่วยกิตสะสมของคุณ (${band.from}+ หน่วยกิต)`;
+
+  if(LIVE){
+    const st=`--bg2:${Zc.bg};--bc:${Zc.bc};--fc:${Zc.d}`;
+    $('gap').innerHTML=Zn
+      ?`<div class="gapbox" style="${st}"><div class="num"><b>${f2(gapNow)}</b><small>ที่ต้องเพิ่ม</small></div><div class="tx"><b>${critical?'ยังอยู่ในโซนวิกฤต':'อยู่ในระดับ'+Zc.name}</b>GPAX ต้องถึง <b style="display:inline;font-size:inherit">${f2(Zc.hi)}</b> จึงจะ${Zn.name==='ปกติ'?'เข้าสู่ระดับปกติ':'พ้น'+Zc.name} (ตอนนี้ ${f2(P.gpax)})</div></div>`
+      :`<div class="gapbox" style="${st}"><div class="num"><b>${f2(Math.max(0,gp-Zc.lo))}</b><small>เหนือเกณฑ์</small></div><div class="tx"><b>อยู่ในเกณฑ์ปกติ</b>GPAX สูงกว่าเกณฑ์เตือน (${f2(Zc.lo)}) อยู่ ${f2(Math.max(0,gp-Zc.lo))}</div></div>`;
+  }else $('gap').innerHTML='';
+
+  const track=Z.map(z=>{const w=x(z.hi)-x(z.lo), fill=Math.min(Math.max(x(gp)-x(z.lo),0),w), pct=w?fill/w*100:0;
+    return `<div class="seg" style="width:${w}%;background:${z.s}"><i style="width:${pct}%;background:${z.c}"></i></div>`}).join('');
+  const gapSeg=Zn?`<div class="gapseg" style="left:${x(gp)}%;width:${x(Zc.hi)-x(gp)}%;background:repeating-linear-gradient(135deg,${Zc.c}88 0 3px,transparent 3px 7px)"></div>`:'';
+  const ths=Z.slice(0,-1).map(z=>`<span class="th" style="left:${x(z.hi)}%"></span>`).join('');
+  const tickVals=[...new Set([0,...Z.slice(0,-1).map(z=>z.hi),MAXV].map(v=>+v.toFixed(2)))].sort((a,b)=>a-b);
+  let lastP=-99;
+  const ticks=tickVals.map(v=>{const p=x(v);let r=0;if(p-lastP<11)r=1;else lastP=p;
+    return `<span class="lb r${r}" style="left:${p}%">${f2(v)}</span>`}).join('');
+  const pinX=Math.min(85,Math.max(15,x(gp)));
+  const pinTxt=`GPAX ${f2(P.gpax)}`+(LIVE?` · ${Zc.name}`:'');
+  $('meter').setAttribute('aria-label',pinTxt);
+  $('meter').innerHTML=`<div class="track">${track}</div>${gapSeg}${ths}`+
+    `<span class="pin" style="left:${x(gp)}%;transform:translateX(-${pinX}%);background:${Zc.c}">${pinTxt}</span>`+
+    `<span class="arw" style="left:${x(gp)}%;border-top-color:${Zc.c}"></span>`+
+    `<span class="mk" style="left:${x(gp)}%;background:${Zc.c}"></span>`+ticks;
+
+  $('zones').innerHTML=Z.map((z,i)=>{
+    const rg=i===0?`ต่ำกว่า ${f2(z.hi)}`:i===Z.length-1?`${f2(z.lo)} ขึ้นไป`:`${f2(z.lo)} ถึงต่ำกว่า ${f2(z.hi)}`;
+    const on=LIVE&&i===zi;
+    return `<div class="zr${on?' on':''}" style="--c:${z.c};--bg2:${z.bg};--bc:${z.bc}"><i></i><span>${z.name}</span>${on?'<span class="here">คุณอยู่ที่นี่</span>':''}<span class="rg">${rg}</span></div>`}).join('');
+
+  /* ===== เป้าหมายเทอมหน้า ===== */
+  const need=t=>(t*(P.gpaCr+18)-P.pts)/18;
+  if(LIVE&&Zn&&P.gpaCr>0){
+    const rows=Z.slice(zi,-1).map((z,k)=>{const n=need(z.hi),nx=Z[zi+k+1];
+      return `<div class="goal"><i style="background:${nx.c}"></i><div>เพื่อ${nx.name==='ปกติ'?'เข้าสู่ระดับปกติ':'พ้น'+z.name} (GPAX ถึง ${f2(z.hi)})<br><b>${n<=4?'GPA เทอมหน้าต้องไม่ต่ำกว่า '+f2(ceil2(Math.max(0,n))):'ต้องใช้มากกว่า 1 เทอม วางแผนร่วมกับอาจารย์ที่ปรึกษา'}</b></div></div>`}).join('');
+    $('goals').hidden=false;
+    $('goals').innerHTML=`<h4>เป้าหมายเทอมหน้า</h4>${rows}<div class="mut">คิดจากการลงทะเบียน 18 หน่วยกิต</div>`;
+  }else $('goals').hidden=true;
 
   $('pDesc').textContent=`ได้แล้ว ${P.credits} จาก ${D.totalCredits} หน่วยกิต (${pctDone.toFixed(0)}%) · เหลือ ${Math.max(0,D.totalCredits-P.credits)} หน่วยกิต`;
   $('pBar').style.width=pctDone+'%';
   $('pNote').textContent='* วิชาปรับพื้นฐานไม่นับหน่วยกิตและไม่คิด GPAX';
 
-  const tips=[], need=t=>(t*(P.gpaCr+18)-P.pts)/18;
-  if(['วิกฤต','เฝ้าระวัง','เตือน'].includes(lv)&&P.gpaCr>0){const n2=need(wn);
-    tips.push(n2<=4?`หากเทอมหน้าลงเรียน 18 หน่วยกิต ต้องได้ GPA อย่างน้อย <b>${Math.max(0,n2).toFixed(2)}</b> เพื่อให้ GPAX ถึง ${wn.toFixed(2)}`
-      :`ต้องใช้มากกว่า 1 เทอมในการดึง GPAX ขึ้นถึง ${wn.toFixed(2)} ควรวางแผนร่วมกับอาจารย์ที่ปรึกษา`)}
-  if(P.f)tips.push(`มีวิชาที่ได้ F <b>${P.f}</b> วิชา ควรลงทะเบียนเรียนซ้ำ (ดูเกรดสีแดงด้านล่าง)`);
+  /* ===== การ์ดวิชา F ===== */
+  if(fOpen.length){
+    const gcOpen=fOpen.reduce((a,o)=>a+(+o.g.gpaCr||0),0);
+    const without=(P.gpaCr-gcOpen)>0?P.pts/(P.gpaCr-gcOpen):null;
+    const imp=(without!==null&&without-P.gpax>=0.005)
+      ?`<div class="imp"><div class="was"><small>ถ้าไม่มี F</small><b>${f2(without)}</b></div><div class="arrow">→</div><div class="now"><small>GPAX ตอนนี้</small><b>${f2(P.gpax)}</b></div><div class="tx">วิชา F นับเป็น 0 คะแนน ดึง GPAX ของคุณลงประมาณ <b>${f2(without-P.gpax)}</b></div></div>`:'';
+    const item=(o,done)=>{const g=o.g,isReq=reqMap.has(g.code);
+      return `<div class="fi${done?' done':''}"><div class="fg">${done?esc(o.re.grade):'F'}</div><div><b>${esc(g.name)}</b><span class="code">${esc(g.code)} · ภาคเรียน ${esc(termKey(g))} · ${esc(g.credit)} นก.</span>${done?`<span class="tg ok">เรียนซ้ำแล้ว ได้ ${esc(o.re.grade)} (${esc(termKey(o.re))})</span>`:'<span class="tg">ต้องลงเรียนใหม่</span>'}${isReq?'<span class="tg">วิชาบังคับตามหลักสูตร</span>':''}</div></div>`};
+    $('fcard').hidden=false;
+    $('fcard').innerHTML=`<h3><span class="fbadge">F</span>วิชาที่ต้องเรียนใหม่<span class="cnt">${fOpen.length} วิชา · ${fCredit} หน่วยกิต</span></h3>
+      <div class="d">วิชาที่ได้เกรด F ยังไม่ผ่าน ต้องลงทะเบียนเรียนซ้ำ</div>${imp}
+      ${fOpen.map(o=>item(o,false)).join('')}${fDone.map(o=>item(o,true)).join('')}
+      <div class="fnote">การนับเกรดเมื่อเรียนซ้ำเป็นไปตามระเบียบของมหาวิทยาลัย หากไม่แน่ใจให้สอบถามอาจารย์ที่ปรึกษา</div>`;
+  }else{$('fcard').hidden=true;$('fcard').innerHTML=''}
+
+  /* ===== คำแนะนำ ===== */
+  const tips=[];
+  if(P.f)tips.push(`มีวิชาที่ได้ F <b>${P.f}</b> วิชา ควรลงทะเบียนเรียนซ้ำ (ดูรายการวิชา F ด้านบน)`);
   const left=D.required.filter(r=>!r.done);
   if(left.length&&lv!=='จบการศึกษา')tips.push(`ยังเหลือวิชาบังคับที่ยังไม่ผ่าน <b>${left.length}</b> วิชา ตรวจสอบก่อนลงทะเบียน`);
   if(!tips.length)tips.push(lv==='จบการศึกษา'?'ขอให้ประสบความสำเร็จในเส้นทางต่อไป':'ผลการเรียนดี รักษามาตรฐานนี้และเข้าเรียนสม่ำเสมอ');
   tips.push('ติดต่ออาจารย์ที่ปรึกษาได้ทุกเมื่อ หากมีปัญหาการเรียน การเงิน หรือเรื่องส่วนตัว');
   $('tip').innerHTML='<ul style="margin:0;padding-left:20px">'+tips.map(t=>`<li>${t}</li>`).join('')+'</ul>';
 
+  /* ===== กราฟและตารางรายเทอม ===== */
   const byT={}; D.grades.forEach(g=>(byT[termKey(g)]=byT[termKey(g)]||[]).push(g));
   const T=Object.keys(byT).sort((a,b)=>tnum(a)-tnum(b));
   let cc=0,cp=0; const gpa=[],gpax=[];
@@ -213,14 +365,15 @@ function render(D){
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Prompt'},boxWidth:12}}},
       scales:{y:{min:0,max:4,ticks:{stepSize:1}},x:{ticks:{font:{family:'Prompt'}}}}}});
 
-  $('terms').innerHTML=[...T].reverse().map((t,i)=>{const G=byT[t],k=T.length-1-i;
-    return `<details ${i===0?'open':''}><summary><span>ภาคเรียน ${t}</span><small>GPA ${gpa[k]??'-'} · GPAX ${gpax[k]??'-'}</small></summary>
-      <table><tr><th>รายวิชา</th><th class="c">นก.</th><th class="c">เกรด</th></tr>${G.map(g=>`<tr><td>${g.name}${g.type==='ปรับพื้นฐาน'?' <span class="mut">(ปรับพื้นฐาน)</span>':''}<span class="code">${g.code}</span></td><td class="c">${g.credit}</td><td class="c"><span class="${gcls(g.grade)}">${g.grade}</span></td></tr>`).join('')}</table></details>`}).join('')
+  $('terms').innerHTML=[...T].reverse().map((t,i)=>{const G=byT[t],k=T.length-1-i,fn=G.filter(g=>g.grade==='F').length;
+    return `<details ${(i===0||fn)?'open':''}><summary><span>ภาคเรียน ${esc(t)}${fn?`<span class="tf">F ${fn} วิชา</span>`:''}</span><small>GPA ${gpa[k]??'-'} · GPAX ${gpax[k]??'-'}</small></summary>
+      <table><tr><th>รายวิชา</th><th class="c">นก.</th><th class="c">เกรด</th></tr>${G.map(g=>`<tr${g.grade==='F'?' class="rf"':''}><td>${esc(g.name)}${g.type==='ปรับพื้นฐาน'?' <span class="mut">(ปรับพื้นฐาน)</span>':''}<span class="code">${esc(g.code)}</span></td><td class="c">${esc(g.credit)}</td><td class="c"><span class="${gcls(g.grade)}">${esc(g.grade)}</span></td></tr>`).join('')}</table></details>`}).join('')
     ||'<div class="mut">ยังไม่มีผลการเรียน</div>';
 
   const done=D.required.filter(r=>r.done).length;
   $('rDesc').textContent=`ผ่านแล้ว ${done} จาก ${D.required.length} วิชา (ไม่รวมวิชาเลือก)`;
-  $('req').innerHTML=D.required.map(r=>`<div class="${r.done?'y':''}">${r.done?'✓':'○'} ${r.name}<br><span class="mut">${r.code} · ${r.credit} นก.${r.plan?' · แผน '+r.plan:''}</span></div>`).join('');
+  $('req').innerHTML=D.required.map(r=>{const isF=!r.done&&fOpenCodes.has(r.code);
+    return `<div class="${r.done?'y':isF?'f':''}">${r.done?'✓':isF?'✕':'○'} ${esc(r.name)}${isF?' — ได้ F ต้องเรียนใหม่':''}<br><span class="mut">${esc(r.code)} · ${esc(r.credit)} นก.${r.plan?' · แผน '+esc(r.plan):''}</span></div>`}).join('');
   $('upd').textContent='ข้อมูล ณ '+new Date(D.updated).toLocaleString('th-TH')+' · ข้อมูลไม่ถูกต้อง แจ้งอาจารย์ที่ปรึกษา';
 }
 </script>
