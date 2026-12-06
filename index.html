@@ -7,66 +7,67 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 <style>
-:root{--navy:#1f3c74;--blue:#2d5ea8;--sky:#eaf1fb;--bg:#eef2f7;--card:#fff;--txt:#1c2434;--mut:#6b7686;--line:#e6eaf0;
---ok:#4fa36a;--warn:#e0a63a;--watch:#e8873b;--crit:#d9534f;--side:270px}
+:root{--navy:#1f3c74;--blue:#2d5ea8;--bg:#f5f6f8;--card:#fff;--txt:#1c2434;--mut:#6b7686;--line:#e4e7ec;
+--ok:#4fa36a;--warn:#e0a63a;--watch:#e8873b;--crit:#d9534f;--side:260px}
 *{box-sizing:border-box}html,body{margin:0;font-family:Prompt,sans-serif;background:var(--bg);color:var(--txt)}
-aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#fff;border-right:1px solid var(--line);padding:26px 18px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;z-index:5}
-.brand h1{margin:0;font-size:22px;color:var(--navy)}.brand div{color:var(--blue);font-weight:500;font-size:14px}.brand small{color:var(--mut)}
-.grp{margin:26px 6px 8px;font-size:13px;font-weight:600;color:#3b4556}
-.nav{display:flex;align-items:center;gap:12px;padding:11px 14px;margin:3px 0;border-radius:10px;color:#3b4556;cursor:pointer;font-size:15px;border-left:4px solid transparent}
-.nav:hover{background:#f4f7fb}.nav.on{background:var(--sky);color:var(--navy);font-weight:600;border-left-color:var(--navy)}
-.nav i{font-style:normal;width:20px;text-align:center}
+aside{position:fixed;inset:0 auto 0 0;width:var(--side);background:#fff;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;z-index:5}
+.brand h1{margin:0;font-size:20px;color:var(--navy);font-weight:600}.brand div{color:var(--blue);font-size:13px}.brand small{color:var(--mut)}
+.grp{margin:24px 8px 6px;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.3px}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:2px 0;border-radius:8px;color:#3b4556;cursor:pointer;font-size:14px}
+.nav:hover{background:#f4f6f9}.nav.on{background:#eef1f6;color:var(--navy);font-weight:600}
+.nav i{font-style:normal;width:18px;text-align:center;filter:grayscale(1);opacity:.5}.nav.on i{opacity:.85}
 .foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);line-height:1.6}
 .foot a{color:var(--blue)}
 .ver{display:flex;align-items:center;gap:6px;color:var(--navy);font-weight:600;font-size:13px}
-.ver i{width:8px;height:8px;border-radius:50%;background:#4fa36a;display:inline-block}
-main{margin-left:var(--side);padding:26px 30px 50px;max-width:1500px}
-.hero{background:linear-gradient(135deg,#1f3c74,#3d73bd);border-radius:24px;padding:30px 32px;color:#fff;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.07)}
-.hero h2{margin:0;font-size:28px;line-height:1.3}.hero p{margin:6px 0 14px;opacity:.85}
-.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:10px;font-size:13px}
-.hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px;background:rgba(255,255,255,.08);padding:16px;border-radius:18px;position:relative;z-index:1}
-.hk div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
-.hk b{display:block;font-size:13px;font-weight:500}.hk span{display:block;font-size:30px;font-weight:700;margin:4px 0}.hk small{opacity:.8;font-size:12px}
-.card{background:var(--card);border-radius:20px;padding:22px 24px;box-shadow:0 2px 12px rgba(25,45,80,.05);margin-top:18px}
+.ver i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block}
+main{margin-left:var(--side);padding:24px 28px 50px;max-width:1500px}
+.hero{background:var(--navy);border-radius:14px;padding:28px 30px;color:#fff}
+.hero h2{margin:0;font-size:26px;line-height:1.3;font-weight:600}.hero p{margin:6px 0 14px;opacity:.8}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 12px;border-radius:8px;font-size:13px}
+.hk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}
+.hk div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:14px 16px}
+.hk b{display:block;font-size:13px;font-weight:400;opacity:.85}.hk span{display:block;font-size:28px;font-weight:600;margin:4px 0}.hk small{opacity:.7;font-size:12px}
+.card{background:var(--card);border-radius:12px;padding:20px 22px;border:1px solid var(--line);margin-top:16px}
 .ct{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
-.ct h3{margin:0;font-size:19px}.ct p{margin:4px 0 0;color:var(--mut);font-size:13px}
-.tag{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--navy);white-space:nowrap}
+.ct h3{margin:0;font-size:17px;font-weight:600}.ct p{margin:4px 0 0;color:var(--mut);font-size:13px}
+.tag{border:1px solid var(--line);border-radius:20px;padding:3px 10px;font-size:11px;color:var(--mut);white-space:nowrap}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.filters label{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--mut)}
-.filters select{display:block;width:100%;border:0;font:500 16px Prompt;color:var(--txt);background:none;margin-top:2px;outline:0}
-.ftag{display:inline-block;margin-top:12px;background:var(--sky);color:var(--navy);padding:5px 12px;border-radius:20px;font-size:12px}
-.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
-.k{background:#fff;border-radius:18px;padding:18px 22px;border-top:5px solid var(--navy);box-shadow:0 2px 12px rgba(25,45,80,.05)}
-.k b{font-size:15px;font-weight:500;color:#3b4556}.k span{display:block;font-size:40px;font-weight:700;margin:4px 0}.k small{color:var(--mut)}
-.k.ok{border-color:var(--ok)}.k.warn{border-color:var(--warn)}.k.watch{border-color:var(--watch)}.k.crit{border-color:var(--crit)}
-.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:18px}
-.tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:14px}
-table{width:100%;border-collapse:collapse;font-size:14px}th{background:#f6f8fb;text-align:left;padding:12px;font-weight:600;position:sticky;top:0;z-index:1;white-space:nowrap}
-td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{background:#fafcff}
-.pill{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
-.L-ปกติ{background:#e5f4ea;color:#2f7a48}.L-เตือน{background:#fdf2dc;color:#97690e}.L-เฝ้าระวัง{background:#fde8d7;color:#b45a14}.L-วิกฤต{background:#fbe3e2;color:#b23431}
-.L-จบ{background:#e3ebf8;color:#2d5ea8}.L-x{background:#eef0f3;color:#5b6573}
-.brief{border-radius:14px;padding:14px 18px;margin:10px 0;border:1px solid}
-.brief h4{margin:0 0 6px;font-size:13px}.brief div{line-height:1.65}
-.b-blue{background:#eef4fc;border-color:#cddcf2}.b-red{background:#fdf0ef;border-color:#f3cfcd}.b-yel{background:#fff8e9;border-color:#f1dfb5}.b-grn{background:#edf7f0;border-color:#c9e7d2}
+.filters label{border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--mut)}
+.filters select{display:block;width:100%;border:0;font:500 15px Prompt;color:var(--txt);background:none;margin-top:2px;outline:0}
+.ftag{display:inline-block;margin-top:12px;background:#eef1f6;color:var(--navy);padding:4px 12px;border-radius:20px;font-size:12px}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:16px}
+.k{background:#fff;border-radius:12px;padding:16px 20px;border:1px solid var(--line)}
+.k b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:400;color:#4a5566}
+.k b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--navy);flex-shrink:0}
+.k.ok b:before{background:var(--ok)}.k.warn b:before{background:var(--warn)}.k.watch b:before{background:var(--watch)}.k.crit b:before{background:var(--crit)}
+.k span{display:block;font-size:34px;font-weight:600;margin:4px 0}.k small{color:var(--mut)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:16px}
+.tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#f7f8fa;text-align:left;padding:11px 12px;font-weight:600;position:sticky;top:0;z-index:1;white-space:nowrap;color:#3b4556}
+td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{background:#fafbfc}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap}
+.L-ปกติ{background:#e8f4ec;color:#2f7a48}.L-เตือน{background:#fbf3df;color:#8a6210}.L-เฝ้าระวัง{background:#fcebdc;color:#a85416}.L-วิกฤต{background:#fae6e5;color:#a83230}
+.L-จบ{background:#e6edf8;color:#2d5ea8}.L-x{background:#eef0f3;color:#5b6573}
+.brief{border-radius:10px;padding:13px 16px;margin:8px 0}
+.brief h4{margin:0 0 5px;font-size:13px;font-weight:600;color:#3b4556}.brief div{line-height:1.65}
+.b-blue{background:#f3f6fb}.b-red{background:#fbf4f4}.b-yel{background:#fbf8f0}.b-grn{background:#f2f8f4}
 .hide{display:none}.mut{color:var(--mut);font-size:13px}
-#fatal{display:none;background:#fdf0ef;border:1px solid #f3cfcd;color:#b23431;border-radius:14px;padding:14px 18px;margin-bottom:16px;white-space:pre-wrap}
-#login{position:fixed;inset:0;background:linear-gradient(135deg,#1f3c74,#3d73bd);display:flex;align-items:center;justify-content:center;z-index:20}
-#login .box{background:#fff;padding:36px;border-radius:22px;width:360px;max-width:92vw;text-align:center}
-#login input{width:100%;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px;font:16px Prompt}
-#login button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:600 16px Prompt;cursor:pointer}
+#fatal{display:none;background:#fbf4f4;border:1px solid #efcfce;color:#a83230;border-radius:10px;padding:14px 18px;margin-bottom:16px;white-space:pre-wrap}
+#login{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:20}
+#login .box{background:#fff;padding:34px;border-radius:14px;width:360px;max-width:92vw;text-align:center}
+#login input{width:100%;margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:8px;font:16px Prompt}
+#login button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:600 16px Prompt;cursor:pointer}
 #err{color:var(--crit);margin-top:10px;min-height:20px;font-size:14px}
 .menu-btn{display:none}
 @media(max-width:900px){aside{transform:translateX(-100%);transition:.2s}aside.open{transform:none}main{margin-left:0;padding:16px}
-.menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:6;border:0;background:var(--navy);color:#fff;border-radius:10px;padding:8px 12px;font-size:18px}
+.menu-btn{display:block;position:fixed;top:12px;left:12px;z-index:6;border:0;background:var(--navy);color:#fff;border-radius:8px;padding:8px 12px;font-size:18px}
 .hero{padding-top:56px}.g2{grid-template-columns:1fr}}
 @media print{aside,.menu-btn,#login{display:none}main{margin:0}.tw{max-height:none}}
 </style>
 </head>
 <body>
 <div id="login"><div class="box">
-  <div style="font-size:40px">🔐</div><h2 style="margin:6px 0;color:var(--navy)">ระบบติดตามการเรียน</h2>
+  <h2 style="margin:0 0 4px;color:var(--navy);font-weight:600">ระบบติดตามการเรียน</h2>
   <div class="mut">Academic Continuity · สำหรับผู้บริหาร</div>
   <input id="pw" type="password" placeholder="รหัสผ่านผู้บริหาร" onkeydown="if(event.key==='Enter')login()">
   <button onclick="login()">เข้าสู่ระบบ</button><div id="err"></div>
@@ -91,7 +92,7 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
   <div class="foot">
     <div class="ver"><i></i>v1.0.0 · Stable Release</div>
     <div style="margin-top:6px">พัฒนาโดย: หลักสูตร ปวส.เคมีอุตสาหกรรม<br>คณะวิทยาศาสตร์และศิลปศาสตร์<br>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน</div>
-    <div style="margin-top:8px"><a href="#" onclick="window.print();return false">🖨️ พิมพ์ / บันทึก PDF</a> ·
+    <div style="margin-top:8px"><a href="#" onclick="window.print();return false">พิมพ์ / บันทึก PDF</a> ·
       <a href="#" onclick="sessionStorage.clear();location.reload();return false">ออกจากระบบ</a></div>
     <div style="margin-top:6px;font-size:11px;opacity:.8">© 2569 สงวนลิขสิทธิ์ · ข้อมูลส่วนบุคคลใช้เพื่อการติดตามการเรียนเท่านั้น</div>
   </div>
@@ -100,7 +101,7 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
 <main>
   <div id="fatal"></div>
   <section class="hero">
-    <h2>ระบบติดตามความต่อเนื่องทางการเรียน<br>(Academic Continuity)</h2>
+    <h2>ระบบติดตามความต่อเนื่องทางการเรียน (Academic Continuity)</h2>
     <p>ติดตามรายวิชา รายบุคคล และความเสี่ยงการคงอยู่</p>
     <div class="chips"><span class="chip" id="cTerm"></span><span class="chip" id="cOpen"></span><span class="chip" id="cUpd"></span></div>
     <div class="hk" id="hk"></div>
@@ -120,7 +121,7 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
     <div class="card"><div class="ct"><div><h3>เปรียบเทียบรายปีการศึกษา</h3><p id="ycSub"></p></div><span class="tag">Year-over-Year</span></div>
       <div class="g2" style="align-items:center"><div><canvas id="chYc" height="220"></canvas></div><div class="tw" style="max-height:none"><table id="tYc"></table></div></div></div>
     <div class="g2">
-      <div class="card"><div class="ct"><div><h3>ภาพรวมระดับความเสี่ยงของรายวิชา</h3><p>จำนวนรายวิชา (วิชา×เทอม×รุ่น) ในแต่ละระดับ</p></div><span class="tag">Course Risk Overview</span></div><canvas id="chLv" height="220"></canvas></div>
+      <div class="card"><div class="ct"><div><h3>ภาพรวมระดับความเสี่ยงของรายวิชา</h3><p>จำนวนรายวิชา (วิชา×เทอม×รุ่น) ในแต่ละระดับ</p></div><span class="tag">Course Risk</span></div><canvas id="chLv" height="220"></canvas></div>
       <div class="card"><div class="ct"><div><h3>สถานะนักศึกษา</h3><p>ตามรุ่นที่เลือก</p></div><span class="tag">Student Status</span></div><canvas id="chSt" height="220"></canvas></div>
     </div>
     <div class="card"><div class="ct"><div><h3>Executive Brief</h3><p>สรุปประเด็นเด่นสำหรับผู้บริหาร · คำนวณใหม่ตามตัวกรอง</p></div><span class="tag">Insight</span></div><div id="brief"></div></div>
@@ -170,10 +171,10 @@ td{padding:12px;border-top:1px solid var(--line);vertical-align:top}tr:hover td{
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbzP4sUxwpifYrTTPXzsv5t4hND8UzKBVc8A_284Rtjvf8HhdF_P8j0s3ylLIMZzMT6CeQ/exec';
-const LV=['ปกติ','เตือน','เฝ้าระวัง','วิกฤต'], LC=['#4fa36a','#e0a63a','#e8873b','#d9534f'], RISK=['เตือน','เฝ้าระวัง','วิกฤต'];
+const LV=['ปกติ','เตือน','เฝ้าระวัง','วิกฤต'], LC=['#5aa874','#e0a63a','#e8873b','#d9534f'], RISK=['เตือน','เฝ้าระวัง','วิกฤต'];
 let D, CH={};
 const $=id=>document.getElementById(id);
-function fatal(e){const f=$('fatal');f.style.display='block';f.textContent='⚠️ แสดงผลไม่สำเร็จ: '+(e&&e.message?e.message:e)+'\n(ส่งข้อความนี้ให้ผู้ดูแลระบบ)';console.error(e)}
+function fatal(e){const f=$('fatal');f.style.display='block';f.textContent='แสดงผลไม่สำเร็จ: '+(e&&e.message?e.message:e)+'\n(ส่งข้อความนี้ให้ผู้ดูแลระบบ)';console.error(e)}
 window.onerror=(m)=>fatal(m);
 
 if(window.Chart){Chart.defaults.font.family='Prompt';Chart.defaults.color='#4a5566';
@@ -239,7 +240,7 @@ function render(){
   const A=D.courseActions.filter(a=>(!fY||a.year==fY)&&(!fS||a.sem==fS)&&(!fC||!a.cohort||a.cohort==fC));
   const Tall=D.terms;
   const T=Tall.filter(t=>(!fY||t.term.startsWith(fY))&&(!fS||t.term.endsWith('/'+fS)));
-  $('fTag').textContent='⏷ '+([fY&&'ปี '+fY,fS&&'เทอม '+fS,fC&&'รุ่น '+fC].filter(Boolean).join(' · ')||`กำลังแสดงข้อมูล ${D.yearsWin.length} ปีการศึกษาล่าสุด`);
+  $('fTag').textContent=([fY&&'ปี '+fY,fS&&'เทอม '+fS,fC&&'รุ่น '+fC].filter(Boolean).join(' · ')||`กำลังแสดงข้อมูล ${D.yearsWin.length} ปีการศึกษาล่าสุด`);
 
   const n=l=>C.filter(r=>r.level===l).length, risk=n('เฝ้าระวัง')+n('วิกฤต');
   const sn=l=>S.filter(s=>s.level===l).length;
@@ -247,97 +248,89 @@ function render(){
   const active=S.filter(s=>!['จบการศึกษา','พ้นสภาพ/ลาออก'].includes(s.level)).length;
   const latest=D.courses.map(r=>r.year+'/'+r.sem).sort((a,b)=>termNum(b)-termNum(a))[0]||'-';
 
-  $('cTerm').textContent=`📅 ช่วงข้อมูล ${D.yearsWin[0]||'-'}–${D.yearsWin.at(-1)||'-'} (${D.yearsWin.length} ปีการศึกษา) · ล่าสุด ${latest}`;
-  $('cOpen').textContent='📌 กำลังติดตาม '+open+' เคส';
-  $('cUpd').textContent='🕒 อัปเดต: '+new Date(D.updated).toLocaleString('th-TH');
+  $('cTerm').textContent=`ช่วงข้อมูล ${D.yearsWin[0]||'-'}–${D.yearsWin.at(-1)||'-'} (${D.yearsWin.length} ปีการศึกษา) · ล่าสุด ${latest}`;
+  $('cOpen').textContent='กำลังติดตาม '+open+' เคส';
+  $('cUpd').textContent='อัปเดต: '+new Date(D.updated).toLocaleString('th-TH');
   $('hk').innerHTML=[['รายวิชาเฝ้าระวัง+วิกฤต',risk,'คิดเป็น '+pct(risk,C.length)+' ของรายวิชา'],['รายวิชาวิกฤต',n('วิกฤต'),'ต้องติดตามใกล้ชิด'],
     ['นักศึกษาวิกฤต/เฝ้าระวัง',sn('วิกฤต')+sn('เฝ้าระวัง'),'ระดับเตือน '+sn('เตือน')+' คน'],['นักศึกษาคงอยู่',active,'จากทั้งหมด '+S.length+' คน'],
     ['สำเร็จการศึกษา',sn('จบการศึกษา'),'คน'],['พ้นสภาพ/ลาออก',sn('พ้นสภาพ/ลาออก'),'สะสม']]
     .map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join('');
 
-  /* เปรียบเทียบรายปี */
   const CY=D.courses.filter(r=>!fC||r.cohort==fC);
   const YC=D.yearsWin.map(y=>{const c=CY.filter(r=>+r.year===y),reg=c.reduce((s,r)=>s+r.reg,0),sum=k=>c.reduce((s,r)=>s+r[k],0);
     const tt=Tall.filter(t=>t.term.startsWith(y+'/')),tr=tt.reduce((s,t)=>s+t.reg,0);
     return {y,n:c.length,reg,pass:reg?sum('pass')/reg:0,f:reg?sum('f')/reg:0,w:reg?sum('w')/reg:0,
       risk:c.filter(r=>['เฝ้าระวัง','วิกฤต'].includes(r.level)).length,gpa:tr?tt.reduce((s,t)=>s+t.gpa*t.reg,0)/tr:0}});
   $('ycSub').textContent=`ปีการศึกษา ${D.yearsWin.join(' · ')}${fC?' · รุ่น '+fC:''} (ไม่ขึ้นกับตัวกรองปี/เทอม)`;
-  const dl=(a,b,good)=>{if(b==null)return '';const d=a-b,up=d>=0;return ` <small style="color:${(up===good)?'#2f7a48':'#b23431'}">${up?'▲':'▼'}${Math.abs(d*100).toFixed(1)}</small>`};
+  const dl=(a,b,good)=>{if(b==null)return '';const d=a-b,up=d>=0;return ` <small style="color:${(up===good)?'#2f7a48':'#a83230'}">${up?'▲':'▼'}${Math.abs(d*100).toFixed(1)}</small>`};
   tbl('tYc',['ปีการศึกษา','รายวิชา','ลงทะเบียน','% ผ่าน','% F','% W','GPA เฉลี่ย','เฝ้าระวัง+วิกฤต'],
     YC.map((r,i)=>{const p=YC[i-1];return [`<b>${r.y}</b>`,r.n,r.reg,(r.pass*100).toFixed(1)+'%'+dl(r.pass,p?.pass,true),(r.f*100).toFixed(1)+'%'+dl(r.f,p?.f,false),
       (r.w*100).toFixed(1)+'%',r.gpa.toFixed(2),`${r.risk} (${pct(r.risk,r.n)})`]}));
   mk('chYc',{data:{labels:YC.map(r=>'ปี '+r.y),datasets:[
-    {type:'bar',label:'% ผ่าน',data:YC.map(r=>+(r.pass*100).toFixed(1)),backgroundColor:'#4fa36a',borderRadius:6,datalabels:{display:true,anchor:'end',align:'top',formatter:v=>v+'%'}},
-    {type:'bar',label:'% F',data:YC.map(r=>+(r.f*100).toFixed(1)),backgroundColor:'#d9534f',borderRadius:6},
-    {type:'line',label:'GPA เฉลี่ย',data:YC.map(r=>+r.gpa.toFixed(2)),borderColor:'#2d5ea8',backgroundColor:'#2d5ea8',borderWidth:3,yAxisID:'y2',datalabels:{display:true,align:'top',color:'#2d5ea8'}}]},
+    {type:'bar',label:'% ผ่าน',data:YC.map(r=>+(r.pass*100).toFixed(1)),backgroundColor:'#5aa874',borderRadius:4,datalabels:{display:true,anchor:'end',align:'top',formatter:v=>v+'%'}},
+    {type:'bar',label:'% F',data:YC.map(r=>+(r.f*100).toFixed(1)),backgroundColor:'#d9534f',borderRadius:4},
+    {type:'line',label:'GPA เฉลี่ย',data:YC.map(r=>+r.gpa.toFixed(2)),borderColor:'#2d5ea8',backgroundColor:'#2d5ea8',borderWidth:2,yAxisID:'y2',datalabels:{display:true,align:'top',color:'#2d5ea8'}}]},
     options:{plugins:{legend:{position:'bottom'}},scales:{y:{min:0,max:110,ticks:{callback:v=>v<=100?v:''}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false}}}}});
 
-  /* ภาพรวม */
   $('kg').innerHTML=kc('รายวิชาทั้งหมด',C.length,'วิชา×เทอม×รุ่น ตามตัวกรอง')+kc('ปกติ',n('ปกติ'),pct(n('ปกติ'),C.length),'ok')
     +kc('เตือน',n('เตือน'),pct(n('เตือน'),C.length),'warn')+kc('เฝ้าระวัง',n('เฝ้าระวัง'),pct(n('เฝ้าระวัง'),C.length),'watch')
     +kc('วิกฤต',n('วิกฤต'),pct(n('วิกฤต'),C.length),'crit')+kc('เคสติดตามที่ยังเปิด',open,'จาก '+K.length+' บันทึก','crit');
-  mk('chLv',{type:'bar',data:{labels:LV.map(l=>`${l} · ${n(l)} รายการ (${pct(n(l),C.length)})`),datasets:[{data:LV.map(n),backgroundColor:LC,borderRadius:8,barThickness:38}]},
+  mk('chLv',{type:'bar',data:{labels:LV.map(l=>`${l} · ${n(l)} รายการ (${pct(n(l),C.length)})`),datasets:[{data:LV.map(n),backgroundColor:LC,borderRadius:4,barThickness:32}]},
     options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end',font:{weight:600}}},scales:{x:{grid:{color:'#eef1f5'}},y:{grid:{display:false}}},layout:{padding:{right:30}}}});
   const sl=[...LV,'จบการศึกษา','พ้นสภาพ/ลาออก'];
   mk('chSt',{type:'doughnut',data:{labels:sl,datasets:[{data:sl.map(sn),backgroundColor:[...LC,'#2d5ea8','#aab3c0'],borderWidth:2}]},
-    options:{cutout:'62%',plugins:{legend:{position:'right'},datalabels:{display:c=>c.dataset.data[c.dataIndex]>0,color:'#fff',font:{weight:700}}}}});
+    options:{cutout:'62%',plugins:{legend:{position:'right'},datalabels:{display:c=>c.dataset.data[c.dataIndex]>0,color:'#fff',font:{weight:600}}}}});
 
-  /* Executive Brief */
   const B=[];
-  B.push(['b-blue','📊 สถานการณ์รวมระดับรายวิชา',`รายวิชาทั้งหมด <b>${C.length}</b> รายการ · เฝ้าระวัง+วิกฤต <b>${risk}</b> (${pct(risk,C.length)}) · เตือน <b>${n('เตือน')}</b> · ปกติ ${n('ปกติ')}`]);
+  B.push(['b-blue','สถานการณ์รวมระดับรายวิชา',`รายวิชาทั้งหมด <b>${C.length}</b> รายการ · เฝ้าระวัง+วิกฤต <b>${risk}</b> (${pct(risk,C.length)}) · เตือน <b>${n('เตือน')}</b> · ปกติ ${n('ปกติ')}`]);
   if(YC.length>=2){const a=YC.at(-1),b=YC.at(-2),good=a.pass>=b.pass&&a.f<=b.f;
-    B.push([good?'b-grn':'b-yel',`📆 เปรียบเทียบปีการศึกษา ${b.y} → ${a.y}`,`อัตราผ่าน ${(b.pass*100).toFixed(1)}% → <b>${(a.pass*100).toFixed(1)}%</b> · อัตรา F ${(b.f*100).toFixed(1)}% → <b>${(a.f*100).toFixed(1)}%</b> · GPA เฉลี่ย ${b.gpa.toFixed(2)} → <b>${a.gpa.toFixed(2)}</b> · รายวิชาเฝ้าระวัง+วิกฤต ${b.risk} → <b>${a.risk}</b>`
+    B.push([good?'b-grn':'b-yel',`เปรียบเทียบปีการศึกษา ${b.y} → ${a.y}`,`อัตราผ่าน ${(b.pass*100).toFixed(1)}% → <b>${(a.pass*100).toFixed(1)}%</b> · อัตรา F ${(b.f*100).toFixed(1)}% → <b>${(a.f*100).toFixed(1)}%</b> · GPA เฉลี่ย ${b.gpa.toFixed(2)} → <b>${a.gpa.toFixed(2)}</b> · รายวิชาเฝ้าระวัง+วิกฤต ${b.risk} → <b>${a.risk}</b>`
       +(YC.length>=3?` · ภาพรวม ${YC.length} ปี: อัตราผ่าน${a.pass>=YC[0].pass?'<b>ดีขึ้น</b>':'<b>ลดลง</b>'}เมื่อเทียบกับปี ${YC[0].y}`:'')])}
   if(Tall.length>=2){const a=Tall.at(-1),b=Tall.at(-2),up=a.pass>=b.pass;
-    B.push([up?'b-grn':'b-red','📅 เทอมล่าสุดเทียบเทอมก่อน',`${a.term}: อัตราผ่าน <b>${(a.pass*100).toFixed(1)}%</b> (${up?'▲ เพิ่มขึ้น':'▼ ลดลง'} ${Math.abs((a.pass-b.pass)*100).toFixed(1)} จุด จาก ${b.term}) · อัตรา F ${(a.f*100).toFixed(1)}% · GPA เฉลี่ย ${a.gpa.toFixed(2)} (เทอมก่อน ${b.gpa.toFixed(2)})`])}
+    B.push([up?'b-grn':'b-red','เทอมล่าสุดเทียบเทอมก่อน',`${a.term}: อัตราผ่าน <b>${(a.pass*100).toFixed(1)}%</b> (${up?'▲ เพิ่มขึ้น':'▼ ลดลง'} ${Math.abs((a.pass-b.pass)*100).toFixed(1)} จุด จาก ${b.term}) · อัตรา F ${(a.f*100).toFixed(1)}% · GPA เฉลี่ย ${a.gpa.toFixed(2)} (เทอมก่อน ${b.gpa.toFixed(2)})`])}
   if(Tall.length>=3){const sf=slope(Tall.map(t=>t.f)),sg=slope(Tall.map(t=>t.gpa)),worst=[...Tall].sort((p,q)=>q.score-p.score)[0];
-    B.push([sf<0?'b-grn':'b-yel','📈 แนวโน้มรายเทอม ('+Tall.length+' เทอม)',`อัตรา F ${sf<-0.005?'<b>ลดลงต่อเนื่อง</b>':sf>0.005?'<b>เพิ่มขึ้น</b>':'ค่อนข้างคงที่'} เฉลี่ย ${(sf*100).toFixed(1)} จุด/เทอม · GPA เฉลี่ย ${sg>0.02?'<b>ดีขึ้น</b>':sg<-0.02?'<b>ลดลง</b>':'คงที่'} (${sg>=0?'+':''}${sg.toFixed(2)}/เทอม) · เทอมที่หนักที่สุดคือ ${worst.term}`])}
+    B.push([sf<0?'b-grn':'b-yel','แนวโน้มรายเทอม ('+Tall.length+' เทอม)',`อัตรา F ${sf<-0.005?'<b>ลดลงต่อเนื่อง</b>':sf>0.005?'<b>เพิ่มขึ้น</b>':'ค่อนข้างคงที่'} เฉลี่ย ${(sf*100).toFixed(1)} จุด/เทอม · GPA เฉลี่ย ${sg>0.02?'<b>ดีขึ้น</b>':sg<-0.02?'<b>ลดลง</b>':'คงที่'} (${sg>=0?'+':''}${sg.toFixed(2)}/เทอม) · เทอมที่หนักที่สุดคือ ${worst.term}`])}
   const top=[...C].filter(r=>['เฝ้าระวัง','วิกฤต'].includes(r.level)).sort((a,b)=>b.score-a.score).slice(0,3);
-  if(top.length)B.push(['b-red','🚨 รายวิชาที่ต้องเร่งแก้',top.map(r=>`<b>${r.name}</b> (รุ่น ${r.cohort}, ${r.year}/${r.sem}, ${r.level})`).join(' · ')]);
+  if(top.length)B.push(['b-red','รายวิชาที่ต้องเร่งแก้',top.map(r=>`<b>${r.name}</b> (รุ่น ${r.cohort}, ${r.year}/${r.sem}, ${r.level})`).join(' · ')]);
   const bnF=D.bottleneck.filter(b=>!fC||String(b.cohorts).includes(fC));
-  if(bnF.length)B.push(['b-yel','🧱 ปัญหาเชิงระบบ (วิชาคอขวด)',bnF.slice(0,3).map(b=>`<b>${b.name}</b> พบซ้ำ ${b.times} ครั้ง (รุ่น ${b.cohorts})`).join(' · ')]);
+  if(bnF.length)B.push(['b-yel','ปัญหาเชิงระบบ (วิชาคอขวด)',bnF.slice(0,3).map(b=>`<b>${b.name}</b> พบซ้ำ ${b.times} ครั้ง (รุ่น ${b.cohorts})`).join(' · ')]);
   const causes=Object.entries(A.reduce((m,a)=>(a.cause&&(m[a.cause]=(m[a.cause]||0)+1),m),{})).sort((a,b)=>b[1]-a[1]);
-  if(causes.length)B.push(['b-blue','🔍 สาเหตุหลักที่บันทึกไว้',causes.slice(0,3).map(c=>`${c[0]} (${c[1]})`).join(' · ')]);
-  B.push([sn('วิกฤต')?'b-red':'b-grn','👥 นักศึกษา',`วิกฤต <b>${sn('วิกฤต')}</b> · เฝ้าระวัง ${sn('เฝ้าระวัง')} · เตือน ${sn('เตือน')} · คงอยู่ ${active}/${S.length} คน · เคสติดตามที่ยังเปิด ${open} เคส`]);
+  if(causes.length)B.push(['b-blue','สาเหตุหลักที่บันทึกไว้',causes.slice(0,3).map(c=>`${c[0]} (${c[1]})`).join(' · ')]);
+  B.push([sn('วิกฤต')?'b-red':'b-grn','นักศึกษา',`วิกฤต <b>${sn('วิกฤต')}</b> · เฝ้าระวัง ${sn('เฝ้าระวัง')} · เตือน ${sn('เตือน')} · คงอยู่ ${active}/${S.length} คน · เคสติดตามที่ยังเปิด ${open} เคส`]);
   const rec=[]; if(n('วิกฤต'))rec.push('จัดสอนเสริม/ทบทวนวิธีสอนในวิชาระดับวิกฤต'); if(sn('วิกฤต'))rec.push('นัดพบนักศึกษาวิกฤตรายบุคคลและแจ้งผู้ปกครอง');
   if(open)rec.push(`ติดตามปิดเคสค้าง ${open} เคส`); if(bnF.length)rec.push('วางแผนป้องกันวิชาคอขวดก่อนเปิดเทอมถัดไป'); if(!rec.length)rec.push('สถานการณ์ปกติ ติดตามต่อเนื่องทุกเทอม');
-  B.push(['b-grn','💡 ข้อเสนอแนะ','<ul style="margin:4px 0 0 18px;padding:0">'+rec.map(x=>`<li>${x}</li>`).join('')+'</ul>']);
+  B.push(['b-grn','ข้อเสนอแนะ','<ul style="margin:4px 0 0 18px;padding:0">'+rec.map(x=>`<li>${x}</li>`).join('')+'</ul>']);
   $('brief').innerHTML=B.map(b=>`<div class="brief ${b[0]}"><h4>${b[1]}</h4><div>${b[2]}</div></div>`).join('');
 
-  /* แนวโน้มรายเทอม */
   mk('chTr',{data:{labels:T.map(t=>t.term),datasets:[
-    {type:'line',label:'% ผ่าน',data:T.map(t=>+(t.pass*100).toFixed(1)),borderColor:'#4fa36a',backgroundColor:'#4fa36a',tension:.35,borderWidth:3,yAxisID:'y',datalabels:{display:true,align:'top',formatter:v=>v+'%'}},
-    {type:'bar',label:'% F',data:T.map(t=>+(t.f*100).toFixed(1)),backgroundColor:'#d9534f',borderRadius:6,yAxisID:'y'},
-    {type:'bar',label:'% W',data:T.map(t=>+(t.w*100).toFixed(1)),backgroundColor:'#e8873b',borderRadius:6,yAxisID:'y'},
-    {type:'line',label:'GPA เฉลี่ย',data:T.map(t=>t.gpa),borderColor:'#2d5ea8',backgroundColor:'#2d5ea8',borderDash:[6,4],tension:.35,borderWidth:3,yAxisID:'y2'}]},
+    {type:'line',label:'% ผ่าน',data:T.map(t=>+(t.pass*100).toFixed(1)),borderColor:'#5aa874',backgroundColor:'#5aa874',tension:.3,borderWidth:2,yAxisID:'y',datalabels:{display:true,align:'top',formatter:v=>v+'%'}},
+    {type:'bar',label:'% F',data:T.map(t=>+(t.f*100).toFixed(1)),backgroundColor:'#d9534f',borderRadius:4,yAxisID:'y'},
+    {type:'bar',label:'% W',data:T.map(t=>+(t.w*100).toFixed(1)),backgroundColor:'#e8873b',borderRadius:4,yAxisID:'y'},
+    {type:'line',label:'GPA เฉลี่ย',data:T.map(t=>t.gpa),borderColor:'#2d5ea8',backgroundColor:'#2d5ea8',borderDash:[6,4],tension:.3,borderWidth:2,yAxisID:'y2'}]},
     options:{plugins:{legend:{position:'bottom'}},scales:{y:{min:0,max:110,ticks:{callback:v=>v<=100?v:''},title:{display:true,text:'%'}},y2:{position:'right',min:0,max:4,grid:{drawOnChartArea:false},title:{display:true,text:'GPA'}}}}});
   const TL=D.termLevels.filter(r=>r['เทอม']&&T.some(t=>t.term===r['เทอม']));
-  mk('chTl',{type:'bar',data:{labels:TL.map(r=>r['เทอม']),datasets:LV.map((l,i)=>({label:l,data:TL.map(r=>+r[l]||0),backgroundColor:LC[i],borderRadius:4}))},
+  mk('chTl',{type:'bar',data:{labels:TL.map(r=>r['เทอม']),datasets:LV.map((l,i)=>({label:l,data:TL.map(r=>+r[l]||0),backgroundColor:LC[i],borderRadius:3}))},
     options:{plugins:{legend:{position:'bottom'}},scales:{x:{stacked:true},y:{stacked:true,ticks:{stepSize:2}}}}});
   tbl('tTr',['เทอม','ลงทะเบียน','% ผ่าน','% F','% W','% U/I','GPA เฉลี่ย','RiskScore'],
     T.map(t=>[t.term,t.reg,(t.pass*100).toFixed(1)+'%',(t.f*100).toFixed(1)+'%',(t.w*100).toFixed(1)+'%',(t.ui*100).toFixed(1)+'%',t.gpa.toFixed(2),t.score.toFixed(1)]));
 
-  /* แผนติดตามเฝ้าระวัง */
-  mk('chCause',{type:'bar',data:{labels:causes.map(c=>c[0]),datasets:[{data:causes.map(c=>c[1]),backgroundColor:'#2d5ea8',borderRadius:8,barThickness:34}]},
+  mk('chCause',{type:'bar',data:{labels:causes.map(c=>c[0]),datasets:[{data:causes.map(c=>c[1]),backgroundColor:'#2d5ea8',borderRadius:4,barThickness:30}]},
     options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end'}},layout:{padding:{right:30}},scales:{x:{ticks:{stepSize:1}}}}});
   tbl('tWl',['ปี','เทอม','รหัสวิชา','ชื่อวิชา','ระดับ (ตอนบันทึก)','ระดับรวมปัจจุบัน','สาเหตุ','รายละเอียด','แนวทางติดตาม/ปรับปรุง','ผู้รับผิดชอบ','ผลติดตาม','สถานะ'],
     [...A].sort((a,b)=>LV.indexOf(b.level)-LV.indexOf(a.level)||termNum(b.year+'/'+b.sem)-termNum(a.year+'/'+a.sem))
       .map(a=>[a.year,a.sem,a.code,`<b>${a.name}</b>`,pill(a.level),pill(a.nowLevel),a.cause,a.detail,a.plan,a.owner,a.result,a.caseStatus]));
 
-  /* Top risk */
   const R=[...C].sort((a,b)=>b.score-a.score), R10=R.filter(r=>RISK.includes(r.level)).slice(0,10);
-  mk('chTop',{type:'bar',data:{labels:R10.map(r=>`${r.name} (รุ่น ${r.cohort}, ${r.year}/${r.sem})`),datasets:[{data:R10.map(r=>r.score),backgroundColor:R10.map(r=>LC[LV.indexOf(r.level)]),borderRadius:6}]},
+  mk('chTop',{type:'bar',data:{labels:R10.map(r=>`${r.name} (รุ่น ${r.cohort}, ${r.year}/${r.sem})`),datasets:[{data:R10.map(r=>r.score),backgroundColor:R10.map(r=>LC[LV.indexOf(r.level)]),borderRadius:4}]},
     options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end',formatter:v=>v.toFixed(1)}},layout:{padding:{right:36}},scales:{x:{title:{display:true,text:'RiskScore'}}}}});
   tbl('tTop',['เทอม','รุ่น','รหัสวิชา','ชื่อวิชา','ลงทะเบียน','F','W','U/I','% ผ่าน','RiskScore','ระดับ'],
     R.map(r=>[r.year+'/'+r.sem,r.cohort,r.code,`<b>${r.name}</b>`,r.reg,r.f,r.w,r.ui,pct(r.pass,r.reg),r.score.toFixed(2),pill(r.level)]));
 
-  /* คอขวด */
-  mk('chBn',{type:'bar',data:{labels:bnF.map(b=>b.name),datasets:[{label:'จำนวนครั้งที่พบปัญหา',data:bnF.map(b=>b.times),backgroundColor:'#e8873b',borderRadius:8}]},
+  mk('chBn',{type:'bar',data:{labels:bnF.map(b=>b.name),datasets:[{label:'จำนวนครั้งที่พบปัญหา',data:bnF.map(b=>b.times),backgroundColor:'#e8873b',borderRadius:4}]},
     options:{indexAxis:'y',plugins:{legend:{display:false},datalabels:{display:true,anchor:'end',align:'end'}},layout:{padding:{right:30}},scales:{x:{ticks:{stepSize:1}}}}});
   tbl('tBn',['รหัสวิชา','ชื่อวิชา','ครั้งที่พบปัญหา','รุ่นที่พบปัญหา','RiskScore สะสม','ระดับสะสม','ระดับล่าสุด'],
     bnF.map(b=>[b.code,`<b>${b.name}</b>`,b.times,b.cohorts,(+b.score).toFixed(2),pill(b.level),pill(b.latest)]));
 
-  /* นักศึกษา */
   $('kSt').innerHTML=kc('วิกฤต',sn('วิกฤต'),'ต้องพบรายบุคคล','crit')+kc('เฝ้าระวัง',sn('เฝ้าระวัง'),'ติดตามใกล้ชิด','watch')
     +kc('เตือน',sn('เตือน'),'แจ้งเตือนล่วงหน้า','warn')+kc('ปกติ',sn('ปกติ'),'กำลังศึกษา','ok');
   tbl('tSt',['รหัส','ชื่อ-สกุล','รุ่น','เทอมล่าสุด','GPAX','หน่วยกิตสะสม','ความก้าวหน้า','F','W','ระดับ'],
@@ -346,7 +339,6 @@ function render(){
     [...K].sort((a,b)=>isOpen(b)-isOpen(a)||termNum(b.term)-termNum(a.term)).map(c=>[c.term||'-',c.id,`<b>${c.name}</b>`,c.type,c.cause,c.detail,c.action,c.result,
       `<span class="pill ${isOpen(c)?'L-วิกฤต':'L-ปกติ'}">${c.caseStatus}</span>`,pill(c.level)]));
 
-  /* ผลลัพธ์การจบ */
   const grad=sn('จบการศึกษา'),drop=sn('พ้นสภาพ/ลาออก'),adm=K.filter(c=>c.type==='ไม่จบตามเกณฑ์/ธุรการ');
   $('kGr').innerHTML=kc('นักศึกษาในหลักสูตร',S.length,'ตามตัวกรองรุ่น')+kc('สำเร็จการศึกษา',grad,pct(grad,S.length),'ok')
     +kc('กำลังศึกษา',active,pct(active,S.length))+kc('พ้นสภาพ/ลาออก',drop,pct(drop,S.length),'crit')
