@@ -9,68 +9,71 @@
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <style>
-:root{--navy:#1f3c74;--blue:#2d5ea8;--bg:#eef2f7;--txt:#1c2434;--mut:#6b7686;--line:#e6eaf0;
+:root{--navy:#1f3c74;--blue:#2d5ea8;--bg:#f5f6f8;--txt:#1c2434;--mut:#6b7686;--line:#e4e7ec;
 --ok:#4fa36a;--warn:#e0a63a;--watch:#e8873b;--crit:#d9534f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:Prompt,sans-serif;background:var(--bg);color:var(--txt);-webkit-text-size-adjust:100%}
 .wrap{max-width:1000px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-.top{background:linear-gradient(135deg,#1f3c74,#3d73bd);color:#fff;border-radius:22px;padding:22px;position:relative;overflow:hidden}
-.top:after{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
-.top h1{margin:0;font-size:22px;padding-right:90px;line-height:1.35}.top .sub{opacity:.88;font-size:14px;margin-top:6px;line-height:1.6}
-.out{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:8px 12px;font:13px Prompt;cursor:pointer;z-index:1}
-.status{margin-top:16px;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;background:#fff;color:var(--txt);position:relative;z-index:1}
-.status .ic{font-size:40px;flex-shrink:0}.status h2{margin:0;font-size:20px}.status p{margin:4px 0 0;line-height:1.6;font-size:15px}
-.s-ปกติ{border-left:8px solid var(--ok)}.s-เตือน{border-left:8px solid var(--warn)}.s-เฝ้าระวัง{border-left:8px solid var(--watch)}.s-วิกฤต{border-left:8px solid var(--crit)}
-.s-จบการศึกษา{border-left:8px solid var(--blue)}.s-x{border-left:8px solid #9aa3af}
+.top{background:var(--navy);color:#fff;border-radius:14px;padding:22px;position:relative}
+.top h1{margin:0;font-size:21px;padding-right:96px;line-height:1.35;font-weight:600}.top .sub{opacity:.85;font-size:14px;margin-top:6px;line-height:1.6}
+.out{position:absolute;right:14px;top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:7px 12px;font:13px Prompt;cursor:pointer}
+.status{margin-top:16px;border-radius:10px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--txt);border:1px solid var(--line)}
+.status .ic{width:12px;height:12px;border-radius:50%;margin-top:8px;flex-shrink:0;background:#9aa3af}
+.status h2{margin:0;font-size:18px;font-weight:600}.status p{margin:3px 0 0;line-height:1.6;font-size:14px;color:#3b4556}
+.status.s-ปกติ{background:#f3f9f5;border-color:#d5e9db}.s-ปกติ .ic{background:var(--ok)}
+.status.s-เตือน{background:#fdf9ef;border-color:#f0e2bd}.s-เตือน .ic{background:var(--warn)}
+.status.s-เฝ้าระวัง{background:#fdf6f0;border-color:#f3d6bf}.s-เฝ้าระวัง .ic{background:var(--watch)}
+.status.s-วิกฤต{background:#fdf4f4;border-color:#efcfce}.s-วิกฤต .ic{background:var(--crit)}
+.status.s-จบการศึกษา{background:#f3f6fb;border-color:#d3deef}.s-จบการศึกษา .ic{background:var(--blue)}
 .kg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
-.k{background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 2px 10px rgba(25,45,80,.05)}
-.k b{font-size:13px;font-weight:500;color:var(--mut)}.k span{display:block;font-size:28px;font-weight:700;margin-top:2px}.k small{color:var(--mut);font-size:12px}
+.k{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.k b{font-size:13px;font-weight:400;color:var(--mut)}.k span{display:block;font-size:28px;font-weight:600;margin-top:2px}.k small{color:var(--mut);font-size:12px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#fff;border-radius:20px;padding:18px 20px;margin-top:14px;box-shadow:0 2px 10px rgba(25,45,80,.05)}
-.card h3{margin:0 0 4px;font-size:17px}.card .d{color:var(--mut);font-size:13px;margin-bottom:12px;line-height:1.6}
-.bar{height:16px;background:#e9edf3;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3d73bd,#4fa36a);border-radius:10px}
-/* แถบ GPAX + ลูกศร */
-.meter{position:relative;height:16px;border-radius:10px;margin:50px 6px 36px;display:flex}
+.card{background:#fff;border-radius:12px;padding:18px 20px;margin-top:14px;border:1px solid var(--line)}
+.card h3{margin:0 0 4px;font-size:16px;font-weight:600}.card .d{color:var(--mut);font-size:13px;margin-bottom:12px;line-height:1.6}
+.bar{height:12px;background:#eceff3;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue);border-radius:8px}
+.meter{position:relative;height:14px;border-radius:8px;margin:50px 6px 36px;display:flex}
 .meter div{height:100%}
-.meter .mk{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:var(--navy);border-radius:2px;z-index:2}
-.meter .arw{position:absolute;top:-17px;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--navy);z-index:3}
-.meter .pin{position:absolute;top:-46px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;background:var(--navy);color:#fff;padding:3px 10px;border-radius:8px;z-index:3}
-.meter .lb{position:absolute;top:22px;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.meter .mk{position:absolute;top:-8px;bottom:-8px;width:2px;margin-left:-1px;background:var(--navy);z-index:2}
+.meter .arw{position:absolute;top:-16px;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid var(--navy);z-index:3}
+.meter .pin{position:absolute;top:-44px;transform:translateX(-50%);font-size:13px;font-weight:600;white-space:nowrap;background:var(--navy);color:#fff;padding:3px 10px;border-radius:6px;z-index:3}
+.meter .lb{position:absolute;top:20px;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
 .meter .lb:before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:#b8c0cc}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
 .legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
-details{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
-summary{padding:14px 16px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f8fafc;list-style:none}
+details{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+summary{padding:13px 16px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f7f8fa;list-style:none}
 summary::-webkit-details-marker{display:none}summary:before{content:"▸ ";color:var(--mut)}details[open] summary:before{content:"▾ "}
-summary small{font-weight:500;color:var(--mut)}
+summary small{font-weight:400;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
-th{background:#fafbfd;font-weight:600}td.c,th.c{text-align:center;width:56px}
+th{background:#fafbfc;font-weight:600}td.c,th.c{text-align:center;width:56px}
 .code{display:block;font-size:12px;color:var(--mut)}
-.g{display:inline-block;min-width:38px;text-align:center;padding:3px 8px;border-radius:8px;font-weight:700}
-.gA{background:#e5f4ea;color:#2f7a48}.gB{background:#eaf1fb;color:#2d5ea8}.gC{background:#fdf2dc;color:#97690e}.gD{background:#fde8d7;color:#b45a14}.gF{background:#fbe3e2;color:#b23431}.gS{background:#eef0f3;color:#5b6573}
+.g{display:inline-block;min-width:38px;text-align:center;padding:2px 8px;border-radius:6px;font-weight:600}
+.gA{background:#e8f4ec;color:#2f7a48}.gB{background:#e6edf8;color:#2d5ea8}.gC{background:#fbf3df;color:#8a6210}.gD{background:#fcebdc;color:#a85416}.gF{background:#fae6e5;color:#a83230}.gS{background:#eef0f3;color:#5b6573}
 .chk{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
-.chk div{padding:10px 12px;border-radius:10px;font-size:14px;background:#f6f8fb;line-height:1.5}.chk .y{background:#edf7f0}
-.tip{background:#fff8e9;border:1px solid #f1dfb5;border-radius:14px;padding:14px 16px;line-height:1.75;font-size:15px}
+.chk div{padding:10px 12px;border-radius:8px;font-size:14px;background:#f7f8fa;line-height:1.5;border:1px solid var(--line)}
+.chk .y{background:#f3f9f5;border-color:#d5e9db}
+.tip{background:#fbf8f0;border:1px solid #efe6cf;border-radius:10px;padding:14px 16px;line-height:1.75;font-size:15px}
 .chartbox{position:relative;height:280px}
 .mut{color:var(--mut);font-size:13px}
 .foot{text-align:center;color:var(--mut);font-size:12px;line-height:1.7;margin-top:26px}
-.foot b{color:var(--navy)}.dot{width:8px;height:8px;border-radius:50%;background:#4fa36a;display:inline-block;margin-right:4px}
-#login{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1f3c74,#3d73bd);padding:16px}
-#login .box{background:#fff;border-radius:22px;padding:30px 24px;width:400px;max-width:100%;text-align:center}
-#login input{width:100%;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;font:16px Prompt;text-align:center;letter-spacing:1px}
+.foot b{color:var(--navy);font-weight:600}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-right:4px}
+#login{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:var(--navy);padding:16px}
+#login .box{background:#fff;border-radius:14px;padding:30px 24px;width:400px;max-width:100%;text-align:center}
+#login input{width:100%;margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:8px;font:16px Prompt;text-align:center;letter-spacing:1px}
 #login input:focus{outline:2px solid #9fbbe3;border-color:#9fbbe3}
-#login button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:600 17px Prompt;cursor:pointer}
+#login button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:8px;background:var(--navy);color:#fff;font:600 16px Prompt;cursor:pointer}
 #err{color:var(--crit);margin-top:10px;min-height:20px;font-size:14px}
 .hide{display:none}
 @media (max-width:900px){.kg{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){
   .wrap{padding-left:12px;padding-right:12px}
-  .top{padding:18px;border-radius:18px}.top h1{font-size:19px}.top .sub{font-size:13px}
-  .status{padding:14px;gap:12px}.status .ic{font-size:34px}.status h2{font-size:17px}.status p{font-size:14px}
+  .top{padding:18px}.top h1{font-size:18px}.top .sub{font-size:13px}
+  .status h2{font-size:16px}.status p{font-size:13px}
   .kg{grid-template-columns:repeat(2,1fr);gap:10px}.k{padding:12px 14px}.k span{font-size:24px}
   .kg .k:first-child{grid-column:1/-1}
   .row{grid-template-columns:1fr;gap:0}
-  .card{padding:16px;border-radius:16px}
+  .card{padding:16px}
   .chartbox{height:230px}
   table{font-size:13px}th,td{padding:9px 10px}
   .chk{grid-template-columns:1fr}
@@ -81,8 +84,7 @@ th{background:#fafbfd;font-weight:600}td.c,th.c{text-align:center;width:56px}
 </head>
 <body>
 <div id="login"><div class="box">
-  <div style="font-size:44px">🎓</div>
-  <h2 style="margin:6px 0;color:var(--navy)">เช็กสถานะการเรียน</h2>
+  <h2 style="margin:0 0 4px;color:var(--navy);font-weight:600">เช็กสถานะการเรียน</h2>
   <div class="mut">ปวส.เคมีอุตสาหกรรม · มทร.อีสาน</div>
   <input id="sid" placeholder="รหัสนักศึกษา 12 หลัก" inputmode="numeric" autocomplete="username" maxlength="13" oninput="fmtId(this)">
   <input id="pin" type="password" placeholder="PIN 6 หลัก" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()">
@@ -100,20 +102,20 @@ th{background:#fafbfd;font-weight:600}td.c,th.c{text-align:center;width:56px}
   <div class="kg" id="kg"></div>
 
   <div class="row">
-    <div class="card"><h3>📏 GPAX ของฉันอยู่ตรงไหน</h3><div class="d" id="mDesc"></div>
+    <div class="card"><h3>GPAX ของฉันอยู่ตรงไหน</h3><div class="d" id="mDesc"></div>
       <div class="meter" id="meter"></div>
-      <div class="legend"><span style="--c:#f2b8b6">วิกฤต</span><span style="--c:#f7cda8">เฝ้าระวัง</span><span style="--c:#f6e0a6">เตือน</span><span style="--c:#bfe3cb">ปกติ</span></div></div>
-    <div class="card"><h3>🎯 ความก้าวหน้าสู่การจบ</h3><div class="d" id="pDesc"></div><div class="bar"><i id="pBar"></i></div>
+      <div class="legend"><span style="--c:#f2c2c0">วิกฤต</span><span style="--c:#f7d5b6">เฝ้าระวัง</span><span style="--c:#f5e4b5">เตือน</span><span style="--c:#cbe6d3">ปกติ</span></div></div>
+    <div class="card"><h3>ความก้าวหน้าสู่การจบ</h3><div class="d" id="pDesc"></div><div class="bar"><i id="pBar"></i></div>
       <div class="mut" style="margin-top:8px" id="pNote"></div></div>
   </div>
 
-  <div class="card"><h3>💡 คำแนะนำสำหรับฉัน</h3><div class="tip" id="tip"></div></div>
+  <div class="card"><h3>คำแนะนำสำหรับฉัน</h3><div class="tip" id="tip"></div></div>
 
-  <div class="card"><h3>📈 GPA รายเทอม และ GPAX สะสม</h3><div class="d">ดูว่าผลการเรียนดีขึ้นหรือลดลง</div><div class="chartbox"><canvas id="ch"></canvas></div></div>
+  <div class="card"><h3>GPA รายเทอม และ GPAX สะสม</h3><div class="d">ดูว่าผลการเรียนดีขึ้นหรือลดลง</div><div class="chartbox"><canvas id="ch"></canvas></div></div>
 
-  <div class="card"><h3>📚 ผลการเรียนรายเทอม</h3><div class="d">แตะที่เทอมเพื่อดูรายวิชา</div><div id="terms"></div></div>
+  <div class="card"><h3>ผลการเรียนรายเทอม</h3><div class="d">แตะที่เทอมเพื่อดูรายวิชา</div><div id="terms"></div></div>
 
-  <div class="card"><h3>✅ รายวิชาบังคับตามหลักสูตร</h3><div class="d" id="rDesc"></div><div class="chk" id="req"></div></div>
+  <div class="card"><h3>รายวิชาบังคับตามหลักสูตร</h3><div class="d" id="rDesc"></div><div class="chk" id="req"></div></div>
 
   <div class="foot">
     <div><span class="dot"></span><b>v1.0.0 · Stable Release</b></div>
@@ -139,7 +141,7 @@ async function login(){
     if(!r.ok){$('err').textContent=r.msg;sessionStorage.clear();return}
     sessionStorage.setItem('scc_sid',id); sessionStorage.setItem('scc_pin',pin);
     $('login').remove(); $('app').classList.remove('hide');
-    try{render(r.data)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="card" style="color:#b23431">⚠️ แสดงผลไม่สำเร็จ: ${e.message}</div>`);console.error(e)}
+    try{render(r.data)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="card" style="color:#a83230">แสดงผลไม่สำเร็จ: ${e.message}</div>`);console.error(e)}
     window.scrollTo(0,0);
   }catch(e){$('err').textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'}
 }
@@ -153,33 +155,32 @@ function render(D){
   $('nm').textContent=P.name||P.id;
   $('meta').innerHTML=`รหัส ${P.id} · รุ่น ${P.cohort}<br>สถานภาพ: ${P.status} · ข้อมูลถึงเทอม ${P.term||'-'}`;
 
-  const ST={'ปกติ':['🟢','ผลการเรียนอยู่ในเกณฑ์ปกติ','รักษาระดับนี้ไว้ และลงทะเบียนให้ครบตามแผนการเรียน'],
-    'เตือน':['🟡','ระดับเตือน — ควรระวัง','GPAX ใกล้เกณฑ์ขั้นต่ำ ตั้งใจเรียนเทอมหน้าเพื่อดึง GPAX ขึ้น'],
-    'เฝ้าระวัง':['🟠','ระดับเฝ้าระวัง — ต้องปรับปรุง','ควรพบอาจารย์ที่ปรึกษาเพื่อวางแผนการเรียนเทอมถัดไป'],
-    'วิกฤต':['🔴','ระดับวิกฤต — เสี่ยงพ้นสภาพ','กรุณาติดต่ออาจารย์ที่ปรึกษาโดยเร็วที่สุด'],
-    'จบการศึกษา':['🎓','สำเร็จการศึกษาแล้ว','ขอแสดงความยินดีกับความสำเร็จ!'],
-    'พ้นสภาพ/ลาออก':['⚪','พ้นสภาพ / ลาออก','หากมีข้อสงสัย กรุณาติดต่องานทะเบียนหรืออาจารย์ที่ปรึกษา']};
-  const s=ST[lv]||['⚪','ยังไม่มีผลการเรียน','ระบบจะแสดงผลเมื่อมีเกรดเทอมแรก'];
+  const ST={'ปกติ':['ผลการเรียนอยู่ในเกณฑ์ปกติ','รักษาระดับนี้ไว้ และลงทะเบียนให้ครบตามแผนการเรียน'],
+    'เตือน':['ระดับเตือน — ควรระวัง','GPAX ใกล้เกณฑ์ขั้นต่ำ ตั้งใจเรียนเทอมหน้าเพื่อดึง GPAX ขึ้น'],
+    'เฝ้าระวัง':['ระดับเฝ้าระวัง — ต้องปรับปรุง','ควรพบอาจารย์ที่ปรึกษาเพื่อวางแผนการเรียนเทอมถัดไป'],
+    'วิกฤต':['ระดับวิกฤต — เสี่ยงพ้นสภาพ','กรุณาติดต่ออาจารย์ที่ปรึกษาโดยเร็วที่สุด'],
+    'จบการศึกษา':['สำเร็จการศึกษาแล้ว','ขอแสดงความยินดีกับความสำเร็จ'],
+    'พ้นสภาพ/ลาออก':['พ้นสภาพ / ลาออก','หากมีข้อสงสัย กรุณาติดต่องานทะเบียนหรืออาจารย์ที่ปรึกษา']};
+  const s=ST[lv]||['ยังไม่มีผลการเรียน','ระบบจะแสดงผลเมื่อมีเกรดเทอมแรก'];
   $('st').className='status s-'+(ST[lv]?lv:'x');
-  $('st').innerHTML=`<div class="ic">${s[0]}</div><div><h2>${s[1]}</h2><p>${s[2]}</p></div>`;
+  $('st').innerHTML=`<div class="ic"></div><div><h2>${s[0]}</h2><p>${s[1]}</p></div>`;
 
   const pctDone=Math.min(100,P.credits/D.totalCredits*100);
   $('kg').innerHTML=[['GPAX',P.gpax.toFixed(2),P.official?'ใบรายงาน: '+P.official:'ค่าเฉลี่ยสะสม'],['GPA เทอมล่าสุด',P.lastGpa.toFixed(2),P.term||''],
-    ['หน่วยกิตที่ได้',P.credits,'จาก '+D.totalCredits],['วิชาที่ได้ F',P.f,P.f?'ต้องลงเรียนใหม่':'ไม่มี 👍'],['วิชาที่ถอน (W)',P.w,P.w?'':'ไม่มี']]
+    ['หน่วยกิตที่ได้',P.credits,'จาก '+D.totalCredits],['วิชาที่ได้ F',P.f,P.f?'ต้องลงเรียนใหม่':'ไม่มี'],['วิชาที่ถอน (W)',P.w,P.w?'':'ไม่มี']]
     .map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('');
 
-  /* ---- แถบ GPAX + ลูกศรชี้ตำแหน่ง ---- */
   const band=[...D.bands].filter(b=>b.from!=='').sort((a,b)=>b.from-a.from).find(b=>P.credits>=+b.from)||D.bands[0];
   const cr=+band.crit, wa=+band.watch, wn=+band.warn, x=v=>v/4*100;
   $('mDesc').textContent=`เกณฑ์สำหรับหน่วยกิตสะสม ${band.from}+ : ต่ำกว่า ${cr.toFixed(2)} วิกฤต`+(wa>cr?` · ต่ำกว่า ${wa.toFixed(2)} เฝ้าระวัง`:'')+` · ต่ำกว่า ${wn.toFixed(2)} เตือน`;
   const gp=Math.min(Math.max(P.gpax,0),4), pos=x(gp), lblPos=Math.min(90,Math.max(10,pos));
-  const zone=gp<cr?['วิกฤต','#d9534f']:gp<wa?['เฝ้าระวัง','#e8873b']:gp<wn?['เตือน','#e0a63a']:['ปกติ','#4fa36a'];
+  const zone=gp<cr?['วิกฤต','#d9534f']:gp<wa?['เฝ้าระวัง','#e8873b']:gp<wn?['เตือน','#c8921f']:['ปกติ','#3f8f5a'];
   const ticks=[...new Set([0,cr,wa,wn,4].map(v=>v.toFixed(2)))];
   $('meter').innerHTML=
-    `<div style="width:${x(cr)}%;background:#f2b8b6;border-radius:10px 0 0 10px"></div>`+
-    `<div style="width:${x(wa)-x(cr)}%;background:#f7cda8"></div>`+
-    `<div style="width:${x(wn)-x(wa)}%;background:#f6e0a6"></div>`+
-    `<div style="flex:1;background:#bfe3cb;border-radius:0 10px 10px 0"></div>`+
+    `<div style="width:${x(cr)}%;background:#f2c2c0;border-radius:8px 0 0 8px"></div>`+
+    `<div style="width:${x(wa)-x(cr)}%;background:#f7d5b6"></div>`+
+    `<div style="width:${x(wn)-x(wa)}%;background:#f5e4b5"></div>`+
+    `<div style="flex:1;background:#cbe6d3;border-radius:0 8px 8px 0"></div>`+
     `<span class="pin" style="left:${lblPos}%;background:${zone[1]}">GPAX ${P.gpax.toFixed(2)} · ${zone[0]}</span>`+
     `<span class="arw" style="left:${pos}%;border-top-color:${zone[1]}"></span>`+
     `<span class="mk" style="left:${pos}%;background:${zone[1]}"></span>`+
@@ -196,7 +197,7 @@ function render(D){
   if(P.f)tips.push(`มีวิชาที่ได้ F <b>${P.f}</b> วิชา ควรลงทะเบียนเรียนซ้ำ (ดูเกรดสีแดงด้านล่าง)`);
   const left=D.required.filter(r=>!r.done);
   if(left.length&&lv!=='จบการศึกษา')tips.push(`ยังเหลือวิชาบังคับที่ยังไม่ผ่าน <b>${left.length}</b> วิชา ตรวจสอบก่อนลงทะเบียน`);
-  if(!tips.length)tips.push(lv==='จบการศึกษา'?'ขอให้ประสบความสำเร็จในเส้นทางต่อไป 🎉':'ผลการเรียนดี รักษามาตรฐานนี้และเข้าเรียนสม่ำเสมอ 💪');
+  if(!tips.length)tips.push(lv==='จบการศึกษา'?'ขอให้ประสบความสำเร็จในเส้นทางต่อไป':'ผลการเรียนดี รักษามาตรฐานนี้และเข้าเรียนสม่ำเสมอ');
   tips.push('ติดต่ออาจารย์ที่ปรึกษาได้ทุกเมื่อ หากมีปัญหาการเรียน การเงิน หรือเรื่องส่วนตัว');
   $('tip').innerHTML='<ul style="margin:0;padding-left:20px">'+tips.map(t=>`<li>${t}</li>`).join('')+'</ul>';
 
@@ -206,9 +207,9 @@ function render(D){
   T.forEach(t=>{const G=byT[t],c=G.reduce((s,g)=>s+g.gpaCr,0),p=G.reduce((s,g)=>s+g.pts,0);cc+=c;cp+=p;
     gpa.push(c?+(p/c).toFixed(2):null);gpax.push(cc?+(cp/cc).toFixed(2):null)});
   if(window.Chart) new Chart($('ch'),{data:{labels:T,datasets:[
-    {type:'bar',label:'GPA เทอม',data:gpa,backgroundColor:'#9fbbe3',borderRadius:6,maxBarThickness:46},
-    {type:'line',label:'GPAX สะสม',data:gpax,borderColor:'#1f3c74',backgroundColor:'#1f3c74',borderWidth:3,tension:.3},
-    {type:'line',label:'เกณฑ์เตือน',data:T.map(()=>wn),borderColor:'#e0a63a',borderDash:[6,4],pointRadius:0,borderWidth:2}]},
+    {type:'bar',label:'GPA เทอม',data:gpa,backgroundColor:'#b9cbe6',borderRadius:4,maxBarThickness:44},
+    {type:'line',label:'GPAX สะสม',data:gpax,borderColor:'#1f3c74',backgroundColor:'#1f3c74',borderWidth:2,tension:.3},
+    {type:'line',label:'เกณฑ์เตือน',data:T.map(()=>wn),borderColor:'#c8921f',borderDash:[6,4],pointRadius:0,borderWidth:1.5}]},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{family:'Prompt'},boxWidth:12}}},
       scales:{y:{min:0,max:4,ticks:{stepSize:1}},x:{ticks:{font:{family:'Prompt'}}}}}});
 
@@ -219,7 +220,7 @@ function render(D){
 
   const done=D.required.filter(r=>r.done).length;
   $('rDesc').textContent=`ผ่านแล้ว ${done} จาก ${D.required.length} วิชา (ไม่รวมวิชาเลือก)`;
-  $('req').innerHTML=D.required.map(r=>`<div class="${r.done?'y':''}">${r.done?'✅':'⬜'} ${r.name}<br><span class="mut">${r.code} · ${r.credit} นก.${r.plan?' · แผน '+r.plan:''}</span></div>`).join('');
+  $('req').innerHTML=D.required.map(r=>`<div class="${r.done?'y':''}">${r.done?'✓':'○'} ${r.name}<br><span class="mut">${r.code} · ${r.credit} นก.${r.plan?' · แผน '+r.plan:''}</span></div>`).join('');
   $('upd').textContent='ข้อมูล ณ '+new Date(D.updated).toLocaleString('th-TH')+' · ข้อมูลไม่ถูกต้อง แจ้งอาจารย์ที่ปรึกษา';
 }
 </script>
