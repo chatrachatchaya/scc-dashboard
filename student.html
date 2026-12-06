@@ -29,9 +29,16 @@ body{margin:0;font-family:Prompt,sans-serif;background:var(--bg);color:var(--txt
 .card{background:#fff;border-radius:20px;padding:18px 20px;margin-top:14px;box-shadow:0 2px 10px rgba(25,45,80,.05)}
 .card h3{margin:0 0 4px;font-size:17px}.card .d{color:var(--mut);font-size:13px;margin-bottom:12px;line-height:1.6}
 .bar{height:16px;background:#e9edf3;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#3d73bd,#4fa36a);border-radius:10px}
-.meter{position:relative;height:14px;border-radius:10px;margin:30px 4px 30px;display:flex}
-.meter div{height:100%}.meter .pin{position:absolute;top:-26px;transform:translateX(-50%);font-size:12px;font-weight:600;white-space:nowrap;background:var(--navy);color:#fff;padding:1px 8px;border-radius:8px}
-.meter .lb{position:absolute;top:18px;transform:translateX(-50%);font-size:11px;color:var(--mut)}
+/* แถบ GPAX + ลูกศร */
+.meter{position:relative;height:16px;border-radius:10px;margin:50px 6px 36px;display:flex}
+.meter div{height:100%}
+.meter .mk{position:absolute;top:-8px;bottom:-8px;width:3px;margin-left:-1.5px;background:var(--navy);border-radius:2px;z-index:2}
+.meter .arw{position:absolute;top:-17px;transform:translateX(-50%);width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:10px solid var(--navy);z-index:3}
+.meter .pin{position:absolute;top:-46px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap;background:var(--navy);color:#fff;padding:3px 10px;border-radius:8px;z-index:3}
+.meter .lb{position:absolute;top:22px;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.meter .lb:before{content:"";position:absolute;left:50%;top:-6px;width:1px;height:5px;background:#b8c0cc}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;background:var(--c)}
 details{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
 summary{padding:14px 16px;cursor:pointer;font-weight:600;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#f8fafc;list-style:none}
 summary::-webkit-details-marker{display:none}summary:before{content:"▸ ";color:var(--mut)}details[open] summary:before{content:"▾ "}
@@ -55,10 +62,7 @@ th{background:#fafbfd;font-weight:600}td.c,th.c{text-align:center;width:56px}
 #login button{width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:var(--navy);color:#fff;font:600 17px Prompt;cursor:pointer}
 #err{color:var(--crit);margin-top:10px;min-height:20px;font-size:14px}
 .hide{display:none}
-
-/* iPad / แท็บเล็ต */
 @media (max-width:900px){.kg{grid-template-columns:repeat(3,1fr)}}
-/* มือถือ */
 @media (max-width:640px){
   .wrap{padding-left:12px;padding-right:12px}
   .top{padding:18px;border-radius:18px}.top h1{font-size:19px}.top .sub{font-size:13px}
@@ -70,6 +74,7 @@ th{background:#fafbfd;font-weight:600}td.c,th.c{text-align:center;width:56px}
   .chartbox{height:230px}
   table{font-size:13px}th,td{padding:9px 10px}
   .chk{grid-template-columns:1fr}
+  .meter .lb{font-size:10px}
 }
 @media print{.out,#login{display:none}details{break-inside:avoid}}
 </style>
@@ -95,7 +100,9 @@ th{background:#fafbfd;font-weight:600}td.c,th.c{text-align:center;width:56px}
   <div class="kg" id="kg"></div>
 
   <div class="row">
-    <div class="card"><h3>📏 GPAX ของฉันอยู่ตรงไหน</h3><div class="d" id="mDesc"></div><div class="meter" id="meter"></div></div>
+    <div class="card"><h3>📏 GPAX ของฉันอยู่ตรงไหน</h3><div class="d" id="mDesc"></div>
+      <div class="meter" id="meter"></div>
+      <div class="legend"><span style="--c:#f2b8b6">วิกฤต</span><span style="--c:#f7cda8">เฝ้าระวัง</span><span style="--c:#f6e0a6">เตือน</span><span style="--c:#bfe3cb">ปกติ</span></div></div>
     <div class="card"><h3>🎯 ความก้าวหน้าสู่การจบ</h3><div class="d" id="pDesc"></div><div class="bar"><i id="pBar"></i></div>
       <div class="mut" style="margin-top:8px" id="pNote"></div></div>
   </div>
@@ -112,6 +119,7 @@ th{background:#fafbfd;font-weight:600}td.c,th.c{text-align:center;width:56px}
     <div><span class="dot"></span><b>v1.0.0 · Stable Release</b></div>
     พัฒนาโดย: หลักสูตร ปวส.เคมีอุตสาหกรรม คณะวิทยาศาสตร์และศิลปศาสตร์<br>มหาวิทยาลัยเทคโนโลยีราชมงคลอีสาน
     <div id="upd" style="margin-top:4px"></div>
+    <div style="font-size:11px;opacity:.8">© 2569 สงวนลิขสิทธิ์ · ข้อมูลส่วนบุคคลใช้เพื่อการติดตามการเรียนเท่านั้น</div>
   </div>
 </div>
 
@@ -130,7 +138,9 @@ async function login(){
     const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'student',id,pin})}).then(x=>x.json());
     if(!r.ok){$('err').textContent=r.msg;sessionStorage.clear();return}
     sessionStorage.setItem('scc_sid',id); sessionStorage.setItem('scc_pin',pin);
-    $('login').remove(); $('app').classList.remove('hide'); render(r.data); window.scrollTo(0,0);
+    $('login').remove(); $('app').classList.remove('hide');
+    try{render(r.data)}catch(e){$('app').insertAdjacentHTML('afterbegin',`<div class="card" style="color:#b23431">⚠️ แสดงผลไม่สำเร็จ: ${e.message}</div>`);console.error(e)}
+    window.scrollTo(0,0);
   }catch(e){$('err').textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'}
 }
 if(sessionStorage.getItem('scc_sid')){$('sid').value=sessionStorage.getItem('scc_sid');$('pin').value=sessionStorage.getItem('scc_pin');login()}
@@ -158,13 +168,22 @@ function render(D){
     ['หน่วยกิตที่ได้',P.credits,'จาก '+D.totalCredits],['วิชาที่ได้ F',P.f,P.f?'ต้องลงเรียนใหม่':'ไม่มี 👍'],['วิชาที่ถอน (W)',P.w,P.w?'':'ไม่มี']]
     .map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span><small>${k[2]}</small></div>`).join('');
 
+  /* ---- แถบ GPAX + ลูกศรชี้ตำแหน่ง ---- */
   const band=[...D.bands].filter(b=>b.from!=='').sort((a,b)=>b.from-a.from).find(b=>P.credits>=+b.from)||D.bands[0];
-  const cr=+band.crit,wa=+band.watch,wn=+band.warn,x=v=>v/4*100,clamp=v=>Math.min(90,Math.max(10,v));
+  const cr=+band.crit, wa=+band.watch, wn=+band.warn, x=v=>v/4*100;
   $('mDesc').textContent=`เกณฑ์สำหรับหน่วยกิตสะสม ${band.from}+ : ต่ำกว่า ${cr.toFixed(2)} วิกฤต`+(wa>cr?` · ต่ำกว่า ${wa.toFixed(2)} เฝ้าระวัง`:'')+` · ต่ำกว่า ${wn.toFixed(2)} เตือน`;
-  $('meter').innerHTML=`<div style="width:${x(cr)}%;background:#f2b8b6;border-radius:10px 0 0 10px"></div><div style="width:${x(wa)-x(cr)}%;background:#f7cda8"></div>
-    <div style="width:${x(wn)-x(wa)}%;background:#f6e0a6"></div><div style="flex:1;background:#bfe3cb;border-radius:0 10px 10px 0"></div>
-    <span class="pin" style="left:${clamp(x(Math.min(P.gpax,4)))}%">GPAX ${P.gpax.toFixed(2)}</span>
-    ${[[0,0],[cr,1],[wn,1],[4,0]].filter((v,i,a)=>a.findIndex(z=>z[0]===v[0])===i).map(v=>`<span class="lb" style="left:${x(v[0])}%">${v[0].toFixed(2)}</span>`).join('')}`;
+  const gp=Math.min(Math.max(P.gpax,0),4), pos=x(gp), lblPos=Math.min(90,Math.max(10,pos));
+  const zone=gp<cr?['วิกฤต','#d9534f']:gp<wa?['เฝ้าระวัง','#e8873b']:gp<wn?['เตือน','#e0a63a']:['ปกติ','#4fa36a'];
+  const ticks=[...new Set([0,cr,wa,wn,4].map(v=>v.toFixed(2)))];
+  $('meter').innerHTML=
+    `<div style="width:${x(cr)}%;background:#f2b8b6;border-radius:10px 0 0 10px"></div>`+
+    `<div style="width:${x(wa)-x(cr)}%;background:#f7cda8"></div>`+
+    `<div style="width:${x(wn)-x(wa)}%;background:#f6e0a6"></div>`+
+    `<div style="flex:1;background:#bfe3cb;border-radius:0 10px 10px 0"></div>`+
+    `<span class="pin" style="left:${lblPos}%;background:${zone[1]}">GPAX ${P.gpax.toFixed(2)} · ${zone[0]}</span>`+
+    `<span class="arw" style="left:${pos}%;border-top-color:${zone[1]}"></span>`+
+    `<span class="mk" style="left:${pos}%;background:${zone[1]}"></span>`+
+    ticks.map(v=>`<span class="lb" style="left:${x(+v)}%">${v}</span>`).join('');
 
   $('pDesc').textContent=`ได้แล้ว ${P.credits} จาก ${D.totalCredits} หน่วยกิต (${pctDone.toFixed(0)}%) · เหลือ ${Math.max(0,D.totalCredits-P.credits)} หน่วยกิต`;
   $('pBar').style.width=pctDone+'%';
@@ -186,7 +205,7 @@ function render(D){
   let cc=0,cp=0; const gpa=[],gpax=[];
   T.forEach(t=>{const G=byT[t],c=G.reduce((s,g)=>s+g.gpaCr,0),p=G.reduce((s,g)=>s+g.pts,0);cc+=c;cp+=p;
     gpa.push(c?+(p/c).toFixed(2):null);gpax.push(cc?+(cp/cc).toFixed(2):null)});
-  new Chart($('ch'),{data:{labels:T,datasets:[
+  if(window.Chart) new Chart($('ch'),{data:{labels:T,datasets:[
     {type:'bar',label:'GPA เทอม',data:gpa,backgroundColor:'#9fbbe3',borderRadius:6,maxBarThickness:46},
     {type:'line',label:'GPAX สะสม',data:gpax,borderColor:'#1f3c74',backgroundColor:'#1f3c74',borderWidth:3,tension:.3},
     {type:'line',label:'เกณฑ์เตือน',data:T.map(()=>wn),borderColor:'#e0a63a',borderDash:[6,4],pointRadius:0,borderWidth:2}]},
